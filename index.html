@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10120f">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="256x256" href="assets/talker-favicon.png?v=245">
+  <meta property="og:title" content="T.A.L.K.E.R. Makeshift | S.T.A.L.K.E.R.">
+  <meta property="og:description" content="Conversaciones, memoria, voz y acciones para S.T.A.L.K.E.R.. Descargas, instalación y ayuda.">
+  <meta name="description" content="T.A.L.K.E.R. Makeshift: información, sistemas, instalación, documentación y versiones del mod para S.T.A.L.K.E.R., en una PDA interactiva.">
+  <title>T.A.L.K.E.R. Makeshift | S.T.A.L.K.E.R.</title>
+  <link rel="preload" href="assets/pda-2d-r236.png" as="image">
+  <link rel="preload" href="assets/talker-logo.webp" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=245">
+</head>
+<body>
+  <main class="page">
+    <div class="zone-ambient" aria-hidden="true">
+      <div class="cursor-halo"></div><div class="zone-map-drift"></div><div class="zone-scan"></div><div class="zone-dust"></div><div class="r241-ambient-radar"></div>
+
+    </div>
+    <div class="device" id="device" aria-label="PDA: explorador de T.A.L.K.E.R. Makeshift">
+      <section class="display" id="display" aria-label="Pantalla interactiva de la PDA">
+        <div class="noise" aria-hidden="true"></div><div class="crt" aria-hidden="true"></div><div class="glass" aria-hidden="true"></div>
+        <section class="standby" id="standby" aria-label="Pantalla de espera">
+          <div class="r241-standby-art" aria-hidden="true"><div class="r241-contours"></div><div class="r241-radar"><span></span><i></i><b></b></div><div class="r241-map-sweep"></div></div>
+          <div class="topline"><span>T.A.L.K.E.R. MAKESHIFT</span><span>GUÍA DEL MOD</span></div>
+          <div class="standby-center">
+            <div class="standby-crest" aria-hidden="true"><img src="assets/talker-logo.webp" alt="" width="256" height="256" draggable="false"></div>
+            <p class="standby-kicker">S.T.A.L.K.E.R.</p>
+            <h1>T.A.L.K.E.R.<br><span>MAKESHIFT</span></h1>
+            <p class="standby-copy">Habla con la Zona. Descubre el mod, instálalo y empieza a jugar.</p>
+            <button type="button" id="start" class="start-button"><span class="power-icon">⏻</span> ENTRAR EN LA PDA <span class="arr">›</span></button>
+          </div>
+          <div class="standby-bottom"><span>T.A.L.K.E.R. / MAKESHIFT</span><span><i class="led"></i> LISTA</span></div>
+        </section>
+        <section id="boot" class="boot" aria-label="Arrancando el sistema" aria-live="polite" hidden>
+          <div class="r241-boot-layout">
+            <div class="r241-boot-brand">
+              <img class="r241-boot-mark" src="assets/talker-logo.webp" alt="" width="256" height="256" draggable="false" aria-hidden="true">
+              <div class="r241-boot-wordmark"><div class="r241-boot-title">T.A.L.K.E.R. <span>MAKESHIFT</span></div><div class="r241-boot-edition">PDA INTERFACE <span> / </span> MAKESHIFT</div></div>
+            </div>
+            <div class="r241-boot-loader">
+              <div class="r241-boot-rail" aria-hidden="true"><span></span></div>
+              <strong id="boot-step">ABRIENDO PDA</strong>
+              <span id="boot-log" class="r241-boot-log"></span>
+            </div>
+          </div>
+        </section>
+        <div class="os" id="os" hidden>
+          <header class="os-head">
+            <div class="ident"><span class="ident-symbol" aria-hidden="true"><img src="assets/talker-logo.webp" alt="" width="256" height="256" draggable="false"></span><div><strong>T.A.L.K.E.R. <span>MAKESHIFT</span></strong><small>S.T.A.L.K.E.R.</small></div></div>
+            <div class="os-indicators"><button type="button" id="sound-toggle" class="mini-ctl" title="Activar o silenciar sonido" aria-pressed="true" aria-label="Silenciar sonidos">♫</button><button type="button" id="lang-toggle" class="mini-ctl lang-ctl" title="Cambiar idioma" aria-label="Cambiar idioma">ES</button></div>
+          </header>
+          <nav class="tabs" aria-label="Secciones del archivo" role="tablist" id="tabs">
+            <button role="tab" type="button" data-page="home" aria-selected="true" class="active">INICIO</button>
+            <button role="tab" type="button" data-page="systems" aria-selected="false">CARACTERÍSTICAS</button>
+            <button role="tab" type="button" data-page="releases" aria-selected="false">DESCARGAS</button>
+            <button role="tab" type="button" data-page="install" aria-selected="false">INSTALACIÓN</button>
+            <button role="tab" type="button" data-page="guide" aria-selected="false">AYUDA</button>
+          </nav>
+
+          <div class="page-scroll" id="page-scroll"><article id="panel" role="tabpanel" tabindex="0" aria-label="Contenido de la sección" aria-live="polite"></article></div>
+          <footer class="os-foot"><span>T.A.L.K.E.R. MAKESHIFT · <span id="footer-version"></span></span><button type="button" id="restart" class="footer-restart">↶ VOLVER A LA PDA</button></footer>
+        </div>
+      </section>
+      <div class="shell-plate" aria-hidden="true"></div>
+      <img class="shell" src="assets/pda-2d-r236.png" alt="Carcasa 2D seleccionada por el usuario para la PDA web de T.A.L.K.E.R. Makeshift" draggable="false">
+      <div class="shell-fx" aria-hidden="true">
+        <div class="shell-highlight"></div>
+        <div class="shell-shadow"></div>
+        <div class="shell-screen-bezel"></div>
+      </div>
+    </div>
+    <div class="rotate" role="note"><div class="rotate-icon">▭ <span>↻</span></div><strong>GIRA EL TELÉFONO</strong><p>La PDA se utiliza en horizontal, como en S.T.A.L.K.E.R.</p></div>
+  </main>
+  <noscript><div class="js-warning">Activa JavaScript para utilizar la PDA.</div></noscript>
+  <script src="config.js"></script><script src="systems-data.js?v=245"></script><script src="feature-dossiers.js?v=245"></script><script src="app.js?v=245" defer></script>
+</body>
+</html>
