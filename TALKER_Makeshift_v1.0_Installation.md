@@ -10,9 +10,9 @@ You need 64-bit Windows and the game installed in MO2.
 
 ### 1. Download Makeshift
 
-Download the main ZIP and extract it. It contains two ZIP files: one for MO2 and one for the Bridge.
+Visit the official GitHub Releases page, download the latest Makeshift ZIP from the Assets section, and extract it. It contains two ZIP files: one for MO2 and one for the Bridge.
 
-[Download Makeshift](https://github.com/edilberto177/TALKER-Makeshift/releases/download/v1.0.0-beta.1/TALKER_Makeshift_v1.0.zip)
+[Download on GitHub](https://github.com/edilberto177/TALKER-Makeshift/releases)
 
 ### 2. Install the mod in MO2
 
@@ -128,9 +128,9 @@ Necesitas Windows de 64 bits y el juego instalado en MO2.
 
 ### 1. Descarga Makeshift
 
-Descarga el ZIP principal y descomprímelo. Contiene dos archivos ZIP: uno para MO2 y otro para el Bridge.
+Entra en la página oficial de Releases de GitHub, descarga el ZIP de la versión más reciente de Makeshift desde la sección Assets y descomprímelo. Contiene dos archivos ZIP: uno para MO2 y otro para el Bridge.
 
-[Descargar Makeshift](https://github.com/edilberto177/TALKER-Makeshift/releases/download/v1.0.0-beta.1/TALKER_Makeshift_v1.0.zip)
+[Descargar en GitHub](https://github.com/edilberto177/TALKER-Makeshift/releases)
 
 ### 2. Instala el mod en MO2
 
