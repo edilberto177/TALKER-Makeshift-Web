@@ -38,7 +38,7 @@ In the extracted Bridge folder, run `PREPARE_TALKER.cmd`. Wait until it reports 
 
 ### 6. Install the LLM proxy
 
-Download and install Mirrowel’s LLM API Key Proxy. Purchase API credits from your chosen LLM provider and add its API key to the proxy. If you use `proxy_app.exe`, start it on `127.0.0.1:8001`.
+Download and install Mirrowel’s LLM API Key Proxy. You do not need to open or configure it yet. TALKER Studio will guide you through the rest of the setup later.
 
 [Download Mirrowel’s proxy](https://github.com/Mirrowel/LLM-API-Key-Proxy/releases)
 
@@ -50,7 +50,7 @@ Run `ABRIR_TALKER_LAUNCHER.cmd` inside the Bridge folder. Select the installed M
 
 ### 8. Configure Studio
 
-Click **Open Studio** in Launcher and follow its setup guide to choose your LLM and configure voice and microphone settings.
+Click **Open Studio** in Launcher and follow its setup guide to purchase API credits, configure your API key and LLM, and set up voice and microphone settings.
 
 ### 9. Launch the game
 
@@ -80,7 +80,7 @@ Select the installed Makeshift mod folder containing gamedata and bin, and the f
 
 **Where do I enter API keys?**
 
-Add LLM provider credentials in Mirrowel’s proxy. Configure your model, voice and microphone in Studio.
+Follow the setup guide in TALKER Studio. It will show you how to configure your API key and choose your LLM.
 
 **Is the mod free?**
 
@@ -156,7 +156,7 @@ En la carpeta extraída del Bridge, ejecuta `PREPARE_TALKER.cmd`. Espera hasta q
 
 ### 6. Instala el proxy LLM
 
-Descarga e instala LLM API Key Proxy de Mirrowel. Compra crédito API en el proveedor LLM que elijas y añade su clave API al proxy. Si utilizas `proxy_app.exe`, inícialo en `127.0.0.1:8001`.
+Descarga e instala LLM API Key Proxy de Mirrowel. No hace falta abrirlo ni configurarlo todavía. TALKER Studio te guiará más adelante durante el resto de la configuración.
 
 [Descargar el proxy de Mirrowel](https://github.com/Mirrowel/LLM-API-Key-Proxy/releases)
 
@@ -168,7 +168,7 @@ Ejecuta `ABRIR_TALKER_LAUNCHER.cmd` en la carpeta Bridge. Selecciona la carpeta 
 
 ### 8. Configura Studio
 
-Pulsa **Open Studio** en Launcher y sigue su guía para elegir el LLM y configurar la voz y el micrófono.
+Pulsa **Open Studio** en Launcher y sigue su guía para comprar crédito API, configurar tu clave API y LLM, y ajustar la voz y el micrófono.
 
 ### 9. Inicia el juego
 
@@ -198,7 +198,7 @@ La carpeta instalada del mod Makeshift, con gamedata y bin, y la carpeta donde i
 
 **¿Dónde introduzco las claves API?**
 
-Añade las credenciales del proveedor LLM en el proxy de Mirrowel. Configura el modelo, la voz y el micrófono en Studio.
+Sigue la guía de configuración de TALKER Studio. Te mostrará cómo configurar tu clave API y elegir el LLM.
 
 **¿El mod es gratuito?**
 
