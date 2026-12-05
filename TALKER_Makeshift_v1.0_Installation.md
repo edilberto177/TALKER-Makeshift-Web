@@ -1,67 +1,237 @@
-# T.A.L.K.E.R. Makeshift — v1.0
+# T.A.L.K.E.R. Makeshift — Installation / Instalación
 
-## English — Installation guide
+## English
 
-### Requirements
+### Before installing
 
-- A working S.T.A.L.K.E.R. GAMMA G74 installation, launched through Mod Organizer 2 (MO2).
-- Windows x64 and [Python 3.12 x64](https://www.python.org/downloads/release/python-31210/) with the Windows `py` launcher enabled.
-- [Mirrowel's LLM API Key Proxy](https://github.com/Mirrowel/LLM-API-Key-Proxy/releases), installed separately, and credentials for the AI providers you intend to use.
-- Internet access for the initial dependency/model downloads and online AI services. Allow enough disk space for local models.
+You will need at least $5 to purchase API credits later in the setup process. This should cover approximately 30 hours of gameplay, depending on the LLM you choose and your usage. TALKER Makeshift itself is completely free.
 
-### First-time setup
+You need 64-bit Windows and the game installed in MO2.
 
-1. Extract the main Makeshift download. It contains two ZIP files: `TALKER_Makeshift_v1.0_MO2.zip` (the game mod) and `TALKER_Makeshift_v1.0_Bridge.zip` (Launcher, Studio and the AI bridge).
-2. In MO2, choose **Install a new mod from an archive** and select the MO2 ZIP. Name the mod `TALKERMAKESHIFT` and enable it. The installed mod folder must contain both `gamedata` and `bin` directly at its root. If MO2 rejects the archive layout, extract both folders manually into a new `TALKERMAKESHIFT` folder under MO2's mods directory, then enable it. Do not discard `bin` or set `gamedata` alone as the archive root. Do not run multiple TALKER forks at the same time.
-3. Extract the Bridge ZIP into a separate writable folder outside the game and MO2, for example `D:\TALKER\Bridge`. Do not install the Bridge ZIP as a MO2 mod.
-4. Install Python 3.12 x64 if needed. Inside the extracted Bridge folder, run `PREPARE_TALKER.cmd`. This creates the local Python environment and installs the dependencies. Wait until it reports successful setup.
-5. Install Mirrowel's proxy using its own official instructions and add your API credentials there. For the standalone `proxy_app.exe` distribution, start the proxy through its own interface on `127.0.0.1:8001`. A supported source installation can be started by TALKER Launcher once its dependencies are installed. Keep the proxy private; never publish your keys.
-6. Run `ABRIR_TALKER_LAUNCHER.cmd` from the Bridge folder. In the installation folder settings, select the actual MO2 Makeshift mod folder (containing `gamedata` and `bin`) and the Mirrowel installation folder (containing its `.env`). Save the paths and click **Start TALKER**. Follow any first-run local-model setup prompts.
-7. Click **Open Studio** in Launcher. Follow the setup instructions in Studio. In the proxy/model settings, refresh the provider catalog, select the desired main LLM using its actual model ID, and configure the memory model and voice/STT provider as needed. Per-task model overrides are optional. If using Piper, install the desired voice pools with `INSTALL_PIPER_VOICE_POOLS.bat`. A listed provider is not necessarily authenticated: test generation to confirm that its credentials work. Online generation may consume quota or incur costs.
-8. Launch GAMMA through MO2 as usual, open the TALKER MCM and enable the desired gameplay features. Check that the bridge is connected. Test a conversation, audio, and a save/reload on a separate test save before relying on an existing campaign.
+### 1. Download Makeshift
 
-### On subsequent launches
+Download the main ZIP and extract it. It contains two ZIP files: one for MO2 and one for the Bridge.
 
-Start the proxy if your proxy distribution requires it, open TALKER Launcher, click **Start TALKER**, then launch GAMMA through MO2. Use Studio when you need to change AI providers or models; use the in-game MCM for gameplay, language, regional voices, and HUD preferences.
+[Download Makeshift](https://github.com/edilberto177/TALKER-Makeshift/releases/download/v1.0.0-beta.1/TALKER_Makeshift_v1.0.zip)
 
-### Safety and troubleshooting
+### 2. Install the mod in MO2
 
-- Keep your API keys, `.env`, private credential store, saves and SQLite database private. Back them up before replacing an existing TALKER installation. Do not mix forks.
-- Do not expose the bridge or proxy to untrusted networks or forward their ports to the Internet.
-- If a provider is missing, verify its credentials in Mirrowel, restart the proxy if its version requires it, and refresh providers in Studio.
-- If you encounter a problem, use the diagnostic tools in Studio/Bridge and inspect the resulting ZIP before sharing it.
-- This distribution is intended for GAMMA G74. Multiplayer features with xrRazom require the corresponding setup; full guest compatibility has not been confirmed. A clean native Windows/MO2 installation and actual Cerebras requests remain to be verified.
+Install `TALKER_Makeshift_v1.0_MO2.zip` using MO2’s Install a new mod from an archive option. Enable Makeshift. **Disable all other versions and forks of TALKER. Makeshift must be the only active TALKER mod.**
 
----
+### 3. Extract the Bridge
 
-## Español — Guía de instalación
+Extract `TALKER_Makeshift_v1.0_Bridge.zip` into its own folder outside the game and MO2, for example `D:\TALKER\Bridge`.
 
-### Requisitos
+### 4. Check Python 3.12
 
-- S.T.A.L.K.E.R. GAMMA G74 funcionando mediante Mod Organizer 2 (MO2).
-- Windows x64 y [Python 3.12 x64](https://www.python.org/downloads/release/python-31210/), con el lanzador `py` instalado.
-- [Mirrowel's LLM API Key Proxy](https://github.com/Mirrowel/LLM-API-Key-Proxy/releases), instalado por separado, y las credenciales de los proveedores de IA que quieras utilizar.
-- Internet para la descarga inicial de dependencias/modelos y para servicios de IA en la nube. Reserva espacio para los modelos locales.
+Open Command Prompt (CMD) and run the command below. If it displays Python 3.12.x, continue. Otherwise, download the Windows installer (64-bit) below, install Python and enable the Python launcher. Reopen CMD and check again.
 
-### Primera instalación
+```cmd
+py -3.12 --version
+```
 
-1. Extrae el ZIP principal. Contiene `TALKER_Makeshift_v1.0_MO2.zip` (mod del juego) y `TALKER_Makeshift_v1.0_Bridge.zip` (Launcher, Studio y bridge de IA).
-2. En MO2, selecciona **Instalar un mod desde un archivo**, elige el ZIP de MO2 y activa el mod con el nombre `TALKERMAKESHIFT`. La carpeta instalada debe contener **gamedata y bin directamente en su raíz**. Si MO2 rechaza la estructura, extrae manualmente ambos directorios en una carpeta nueva `TALKERMAKESHIFT` dentro de `mods` y actívala. No descartes `bin` ni uses únicamente `gamedata` como raíz. No actives otros forks de TALKER simultáneamente.
-3. Extrae el ZIP del Bridge en una carpeta independiente con permisos de escritura, fuera del juego y de MO2 (por ejemplo, `D:\TALKER\Bridge`). No lo instales como mod de MO2.
-4. Instala Python 3.12 x64 si no lo tienes y ejecuta `PREPARE_TALKER.cmd` dentro de la carpeta Bridge. Espera a que termine de instalar las dependencias y crear el entorno local.
-5. Instala Mirrowel siguiendo sus instrucciones oficiales y añade tus credenciales. Si utilizas la edición independiente `proxy_app.exe`, inicia el proxy desde su propia interfaz en `127.0.0.1:8001`. Launcher puede iniciar una instalación compatible de código fuente una vez preparadas sus dependencias. No publiques tus claves.
-6. Ejecuta `ABRIR_TALKER_LAUNCHER.cmd`. En las opciones de carpetas de instalación, selecciona la carpeta real del mod de MO2 (con `gamedata` y `bin`) y la carpeta de Mirrowel (con su `.env`). Guarda las rutas y pulsa **Start TALKER**. Sigue las instrucciones de configuración inicial de modelos locales si aparecen.
-7. Pulsa **Open Studio** desde Launcher. Sigue las instrucciones de configuración de Studio: actualiza los proveedores, elige el LLM principal con su ID real, y configura el modelo de memoria y los proveedores de voz/STT si es necesario. Los ajustes individuales avanzados son opcionales. Si utilizas Piper, instala las voces mediante `INSTALL_PIPER_VOICE_POOLS.bat`. Comprueba que se generan respuestas reales: aparecer en el catálogo no garantiza que las credenciales funcionen. Las pruebas en la nube pueden consumir cuota o generar costes.
-8. Inicia GAMMA desde MO2 como siempre. Abre el MCM de TALKER, verifica la conexión al bridge y activa las funcionalidades que quieras utilizar. Prueba conversación, audio, guardado y carga en una partida de prueba separada.
+[Download Python 3.12 (64-bit)](https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe)
 
-### Siguientes sesiones
+### 5. Prepare TALKER
 
-Inicia el proxy si tu instalación lo requiere, abre TALKER Launcher, pulsa **Start TALKER** e inicia GAMMA desde MO2. Studio sirve para cambiar proveedores y modelos; el MCM, para configurar gameplay, idioma, acentos y HUD.
+In the extracted Bridge folder, run `PREPARE_TALKER.cmd`. Wait until it reports Setup complete.
 
-### Seguridad y resolución de problemas
+### 6. Install the LLM proxy
 
-- Mantén privadas tus claves, `.env`, credenciales, partidas y base SQLite. Haz copias de seguridad antes de reemplazar una instalación anterior. No mezcles forks.
-- No expongas el bridge o el proxy a redes no confiables ni abras sus puertos a Internet.
-- Si falta un proveedor, verifica sus credenciales en Mirrowel, reinicia el proxy si corresponde y actualiza el catálogo desde Studio.
-- Si encuentras un error, usa las herramientas de diagnóstico de Studio/Bridge y revisa el ZIP antes de compartirlo.
-- Distribución destinada a GAMMA G74. El multijugador con xrRazom requiere su configuración correspondiente; la compatibilidad completa con invitados no está confirmada. La instalación limpia nativa de Windows/MO2 y las peticiones reales a Cerebras siguen pendientes de comprobación.
+Download and install Mirrowel’s LLM API Key Proxy. Purchase API credits from your chosen LLM provider and add its API key to the proxy. If you use `proxy_app.exe`, start it on `127.0.0.1:8001`.
+
+[Download Mirrowel’s proxy](https://github.com/Mirrowel/LLM-API-Key-Proxy/releases)
+
+[Proxy installation instructions](https://github.com/Mirrowel/LLM-API-Key-Proxy#readme)
+
+### 7. Open Launcher
+
+Run `ABRIR_TALKER_LAUNCHER.cmd` inside the Bridge folder. Select the installed Makeshift mod folder and the proxy installation folder in Launcher settings. Save the paths and click **Start TALKER**.
+
+### 8. Configure Studio
+
+Click **Open Studio** in Launcher and follow its setup guide to choose your LLM and configure voice and microphone settings.
+
+### 9. Launch the game
+
+Launch the game through MO2. Open the TALKER MCM to choose the features you want to use.
+
+### Every time you play
+
+Start the proxy if required by your installation, open Launcher, click **Start TALKER**, then launch the game through MO2.
+
+### FAQ
+
+**Can I use another TALKER version alongside Makeshift?**
+
+No. Disable all other TALKER versions and forks in MO2. T.A.L.K.E.R. Makeshift must be the only active TALKER mod.
+
+**What if MO2 rejects the mod archive?**
+
+Extract both gamedata and bin into a new mod folder in MO2’s mods directory. Both folders must be directly inside that mod folder. Enable it in MO2.
+
+**Where do I install the Bridge?**
+
+Extract it into its own folder outside the game and MO2. It contains Launcher and Studio and is not an MO2 mod.
+
+**Which folders should I select in Launcher?**
+
+Select the installed Makeshift mod folder containing gamedata and bin, and the folder where you installed Mirrowel’s proxy.
+
+**Where do I enter API keys?**
+
+Add LLM provider credentials in Mirrowel’s proxy. Configure your model, voice and microphone in Studio.
+
+**Is the mod free?**
+
+Yes. Makeshift itself is free. Budget at least $5 for API credits, which should cover approximately 30 hours of gameplay depending on your LLM and usage.
+
+**Do I need internet access?**
+
+Yes, for initial dependency downloads and online AI services.
+
+**Do I need to keep TALKER running while playing?**
+
+Yes. Keep the Bridge and proxy running during the game. Use Studio when you need to change your settings.
+
+**What if Launcher or Studio does not start?**
+
+Check that Python 3.12 x64 is installed, PREPARE_TALKER.cmd completed, and both installation paths are correct. Start the proxy if necessary.
+
+**What if NPCs do not respond?**
+
+Check that Makeshift is enabled, the Bridge is running and your LLM is configured in Studio.
+
+**What if my microphone or voices do not work?**
+
+Check your microphone, push-to-talk key and voice settings in Studio and the MCM.
+
+**Can I update without losing my memories?**
+
+Back up your saves and associated external SQLite databases before updating.
+
+**Is Makeshift compatible with every setup?**
+
+Compatibility with every game setup or mod combination is not guaranteed. Makeshift is currently a public beta.
+
+**How do I report a bug?**
+
+Create a diagnostic ZIP using Studio or Bridge, review it for private information, and attach it to a GitHub issue with steps to reproduce the problem.
+
+## Español
+
+### Antes de instalar
+
+Necesitarás al menos 5 dólares para comprar crédito API más adelante durante la instalación. Deberían cubrir unas 30 horas de juego, dependiendo del LLM que elijas y de tu uso. TALKER Makeshift es completamente gratuito.
+
+Necesitas Windows de 64 bits y el juego instalado en MO2.
+
+### 1. Descarga Makeshift
+
+Descarga el ZIP principal y descomprímelo. Contiene dos archivos ZIP: uno para MO2 y otro para el Bridge.
+
+[Descargar Makeshift](https://github.com/edilberto177/TALKER-Makeshift/releases/download/v1.0.0-beta.1/TALKER_Makeshift_v1.0.zip)
+
+### 2. Instala el mod en MO2
+
+Instala `TALKER_Makeshift_v1.0_MO2.zip` con la opción de instalar un mod desde un archivo de MO2. Activa Makeshift. **Desactiva todas las demás versiones y forks de TALKER. Makeshift debe ser el único TALKER activo.**
+
+### 3. Extrae el Bridge
+
+Extrae `TALKER_Makeshift_v1.0_Bridge.zip` en una carpeta independiente, fuera del juego y de MO2, por ejemplo `D:\TALKER\Bridge`.
+
+### 4. Comprueba Python 3.12
+
+Abre el símbolo del sistema (CMD) y ejecuta el comando de abajo. Si aparece Python 3.12.x, continúa. Si no, descarga el instalador de Windows de 64 bits, instala Python y activa el lanzador de Python. Vuelve a abrir CMD y compruébalo.
+
+```cmd
+py -3.12 --version
+```
+
+[Descargar Python 3.12 (64 bits)](https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe)
+
+### 5. Prepara TALKER
+
+En la carpeta extraída del Bridge, ejecuta `PREPARE_TALKER.cmd`. Espera hasta que aparezca Setup complete.
+
+### 6. Instala el proxy LLM
+
+Descarga e instala LLM API Key Proxy de Mirrowel. Compra crédito API en el proveedor LLM que elijas y añade su clave API al proxy. Si utilizas `proxy_app.exe`, inícialo en `127.0.0.1:8001`.
+
+[Descargar el proxy de Mirrowel](https://github.com/Mirrowel/LLM-API-Key-Proxy/releases)
+
+[Instrucciones del proxy](https://github.com/Mirrowel/LLM-API-Key-Proxy#readme)
+
+### 7. Abre Launcher
+
+Ejecuta `ABRIR_TALKER_LAUNCHER.cmd` en la carpeta Bridge. Selecciona la carpeta del mod Makeshift instalado y la carpeta de instalación del proxy en los ajustes de Launcher. Guarda las rutas y pulsa **Start TALKER**.
+
+### 8. Configura Studio
+
+Pulsa **Open Studio** en Launcher y sigue su guía para elegir el LLM y configurar la voz y el micrófono.
+
+### 9. Inicia el juego
+
+Inicia el juego desde MO2. Abre el MCM de TALKER y selecciona las funciones que quieras utilizar.
+
+### Cada vez que juegues
+
+Inicia el proxy si tu instalación lo requiere, abre Launcher, pulsa **Start TALKER** y después inicia el juego desde MO2.
+
+### FAQ
+
+**¿Puedo usar otra versión de TALKER junto a Makeshift?**
+
+No. Desactiva todas las demás versiones y forks de TALKER en MO2. Makeshift debe ser el único TALKER activo.
+
+**¿Qué hago si MO2 rechaza el ZIP?**
+
+Extrae gamedata y bin en una carpeta nueva dentro del directorio mods de MO2. Ambos deben estar directamente en su raíz. Activa el mod en MO2.
+
+**¿Dónde instalo el Bridge?**
+
+Extráelo en una carpeta independiente fuera del juego y de MO2. Contiene Launcher y Studio y no es un mod de MO2.
+
+**¿Qué carpetas selecciono en Launcher?**
+
+La carpeta instalada del mod Makeshift, con gamedata y bin, y la carpeta donde instalaste el proxy de Mirrowel.
+
+**¿Dónde introduzco las claves API?**
+
+Añade las credenciales del proveedor LLM en el proxy de Mirrowel. Configura el modelo, la voz y el micrófono en Studio.
+
+**¿El mod es gratuito?**
+
+Sí. Makeshift es gratuito. Reserva al menos 5 dólares para crédito API, que deberían cubrir unas 30 horas según el LLM y el uso.
+
+**¿Necesito Internet?**
+
+Sí, para las descargas iniciales y los servicios de IA en línea.
+
+**¿Tengo que mantener TALKER abierto mientras juego?**
+
+Sí. Mantén el Bridge y el proxy funcionando. Usa Studio cuando necesites cambiar ajustes.
+
+**¿Qué hago si Launcher o Studio no se inicia?**
+
+Comprueba que Python 3.12 de 64 bits está instalado, PREPARE_TALKER.cmd ha terminado y las rutas son correctas. Inicia el proxy si es necesario.
+
+**¿Qué hago si los NPC no responden?**
+
+Comprueba que Makeshift está activo, el Bridge funciona y el LLM está configurado en Studio.
+
+**¿Qué hago si el micrófono o las voces no funcionan?**
+
+Comprueba el micrófono, la tecla para hablar y los ajustes de voz en Studio y el MCM.
+
+**¿Puedo actualizar sin perder recuerdos?**
+
+Haz una copia de seguridad de las partidas y las bases SQLite externas asociadas antes de actualizar.
+
+**¿Makeshift es compatible con cualquier instalación?**
+
+No se garantiza la compatibilidad con todas las combinaciones de mods. Makeshift está en beta pública.
+
+**¿Cómo informo de un error?**
+
+Genera un ZIP de diagnóstico desde Studio o Bridge, revisa que no incluya información privada y adjúntalo a una incidencia de GitHub con los pasos para reproducirlo.

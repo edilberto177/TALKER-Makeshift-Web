@@ -16,7 +16,7 @@ window.TALKER_PUBLIC = Object.freeze({
     date: '2026-12-01',
     downloadUrl: 'https://github.com/edilberto177/TALKER-Makeshift/releases/download/v1.0.0-beta.1/TALKER_Makeshift_v1.0.zip',
     notesUrl: 'https://github.com/edilberto177/TALKER-Makeshift/releases/tag/v1.0.0-beta.1',
-    requirements: 'GAMMA G74 · Windows · Python 3.12 x64'
+    requirements: 'Windows x64 · MO2 · Python 3.12'
   }],
   latestReleaseDate: '2026-12-01 · Public Beta / Pre-release',
   compatibilityNote: '',

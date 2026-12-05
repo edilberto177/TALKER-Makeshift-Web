@@ -758,8 +758,8 @@ window.TALKER_DOSSIERS = [
           "Separate saves and index"
         ],
         "body": [
-          "El índice vectorial live_memory_r556.sqlite3 es una base derivada independiente, no la fuente de verdad del historial. Los checkpoints completos aún no están deduplicados entre sí. Para transferir partidas, conserva sus bases asociadas y realiza copias con juego y Bridge cerrados.",
-          "The live_memory_r556.sqlite3 vector index is a separate derived database, not the history source of truth. Full checkpoints are not yet deduplicated against each other. When moving saves, retain their associated databases and back up with game and Bridge closed."
+          "El índice vectorial es una base derivada independiente, no la fuente de verdad del historial. Los checkpoints completos aún no están deduplicados entre sí. Para transferir partidas, conserva sus bases asociadas y realiza copias con juego y Bridge cerrados.",
+          "The vector index is a separate derived database, not the history source of truth. Full checkpoints are not yet deduplicated against each other. When moving saves, retain their associated databases and back up with game and Bridge closed."
         ]
       },
       {
