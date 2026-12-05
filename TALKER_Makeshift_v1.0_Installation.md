@@ -58,7 +58,7 @@ Launch the game through MO2. Open the TALKER MCM to choose the features you want
 
 ### Every time you play
 
-Start the proxy if required by your installation, open Launcher, click **Start TALKER**, then launch the game through MO2.
+Open TALKER Launcher, click **Start TALKER**, and launch the game as usual.
 
 ### FAQ
 
@@ -92,11 +92,11 @@ Yes, for initial dependency downloads and online AI services.
 
 **Do I need to keep TALKER running while playing?**
 
-Yes. Keep the Bridge and proxy running during the game. Use Studio when you need to change your settings.
+Yes. Keep TALKER running while you play. Use Studio when you need to change your settings.
 
 **What if Launcher or Studio does not start?**
 
-Check that Python 3.12 x64 is installed, PREPARE_TALKER.cmd completed, and both installation paths are correct. Start the proxy if necessary.
+Check that Python 3.12 x64 is installed, PREPARE_TALKER.cmd completed, and both installation paths are correct.
 
 **What if NPCs do not respond?**
 
@@ -176,7 +176,7 @@ Inicia el juego desde MO2. Abre el MCM de TALKER y selecciona las funciones que 
 
 ### Cada vez que juegues
 
-Inicia el proxy si tu instalación lo requiere, abre Launcher, pulsa **Start TALKER** y después inicia el juego desde MO2.
+Abre TALKER Launcher, pulsa **Start TALKER** e inicia el juego como siempre.
 
 ### FAQ
 
@@ -210,11 +210,11 @@ Sí, para las descargas iniciales y los servicios de IA en línea.
 
 **¿Tengo que mantener TALKER abierto mientras juego?**
 
-Sí. Mantén el Bridge y el proxy funcionando. Usa Studio cuando necesites cambiar ajustes.
+Sí. Mantén TALKER en funcionamiento mientras juegas. Usa Studio cuando necesites cambiar ajustes.
 
 **¿Qué hago si Launcher o Studio no se inicia?**
 
-Comprueba que Python 3.12 de 64 bits está instalado, PREPARE_TALKER.cmd ha terminado y las rutas son correctas. Inicia el proxy si es necesario.
+Comprueba que Python 3.12 de 64 bits está instalado, PREPARE_TALKER.cmd ha terminado y las rutas son correctas.
 
 **¿Qué hago si los NPC no responden?**
 
