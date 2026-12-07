@@ -38,11 +38,11 @@ In the extracted Bridge folder, run `PREPARE_TALKER.cmd`. Wait until it reports 
 
 ### 6. Install the LLM proxy
 
-Download and install Mirrowel’s LLM API Key Proxy. You do not need to open or configure it yet. TALKER Studio will guide you through the rest of the setup later.
+Download and extract or install Mirrowel’s LLM API Key Proxy. **Do not open, start or configure the proxy yourself.** TALKER Launcher starts and manages it automatically; enter your API key and configure your LLM only through TALKER Studio.
 
 [Download Mirrowel’s proxy](https://github.com/Mirrowel/LLM-API-Key-Proxy/releases)
 
-[Proxy installation instructions](https://github.com/Mirrowel/LLM-API-Key-Proxy#readme)
+[Proxy download and extraction reference (skip manual configuration)](https://github.com/Mirrowel/LLM-API-Key-Proxy#readme)
 
 ### 7. Open Launcher
 
@@ -50,7 +50,13 @@ Run `ABRIR_TALKER_LAUNCHER.cmd` inside the Bridge folder. In Launcher settings, 
 
 ### 8. Configure Studio
 
-Click **Start TALKER** in Launcher first. Wait until the Bridge is online, then click **Open Studio** and follow its setup guide to purchase API credits, configure your API key and main LLM. DeepSeek V4.1 Flash is the recommended conversation model. Memory consolidation reuses the main model by default; a separate Gemini Flash-Lite or custom model is optional. Select Local Whisper (recommended) or Groq for the microphone. Local Whisper is automatically prepared and verified; retry if preparation fails. After the first successful Bridge startup, Studio can also be opened with TALKER stopped. Run live tests with TALKER running. The proxy uses port 8000 and is started by Launcher; the Bridge uses port 8001. When updating from earlier betas, stop both services before updating. Launcher adapts the previous default endpoints without changing your private .env. Optional voice models may continue preparing after the Bridge is available.
+Click **Start TALKER**, then **Open Studio** when the Bridge is online. Follow Studio’s eight setup steps. Do not start or configure Mirrowel yourself.
+
+Before testing, open **Models & LLM**. Choose your gateway (such as OpenRouter or Vercel), select your AI model (DeepSeek V4.1 Flash is recommended), save your API key in Studio and make sure you have credits. Set up NPC voices and your microphone (Local Whisper is recommended; it is prepared automatically). NPC memory uses the main model by default.
+
+**Choose an endpoint (highly recommended):** expand Endpoints and Mirrowel route and open the official model link. Under Providers, click **Latency** to sort from lowest to highest. Among endpoints at or below **0.7 seconds (700 ms)**, choose the lowest **input-token price**. Return to Studio, select it and click **Save and Restart Mirrowel**. If none qualify, use automatic routing. Save your settings before running the AI and voice tests. Keep TALKER running while testing.
+
+After the first successful startup, you can also open Studio with TALKER stopped. Close the game and stop TALKER before updating.
 
 ### 9. Launch the game
 
@@ -156,11 +162,11 @@ En la carpeta extraída del Bridge, ejecuta `PREPARE_TALKER.cmd`. Espera hasta q
 
 ### 6. Instala el proxy LLM
 
-Descarga e instala LLM API Key Proxy de Mirrowel. No hace falta abrirlo ni configurarlo todavía. TALKER Studio te guiará más adelante durante el resto de la configuración.
+Descarga y extrae o instala LLM API Key Proxy de Mirrowel. **No lo abras, inicies ni configures manualmente.** TALKER Launcher lo inicia y gestiona automáticamente; introduce la clave API y configura el LLM únicamente desde TALKER Studio.
 
 [Descargar el proxy de Mirrowel](https://github.com/Mirrowel/LLM-API-Key-Proxy/releases)
 
-[Instrucciones del proxy](https://github.com/Mirrowel/LLM-API-Key-Proxy#readme)
+[Referencia de descarga y extracción (omite la configuración manual)](https://github.com/Mirrowel/LLM-API-Key-Proxy#readme)
 
 ### 7. Abre Launcher
 
@@ -169,6 +175,9 @@ Ejecuta `ABRIR_TALKER_LAUNCHER.cmd` en la carpeta Bridge. En los ajustes de Laun
 ### 8. Configura Studio
 
 Pulsa primero **Start TALKER** en Launcher. Espera a que el Bridge esté conectado; después pulsa **Open Studio** y sigue su guía para comprar crédito API, configurar tu clave API y LLM principal. DeepSeek V4.1 Flash es el modelo conversacional recomendado. La consolidación de memoria reutiliza el principal por defecto; Gemini Flash-Lite o un modelo propio son opcionales. Selecciona Whisper local (recomendado) o Groq para el micrófono. Whisper se prepara y verifica automáticamente; reintenta si falla. Después del primer arranque correcto del Bridge, Studio también se puede abrir con TALKER detenido. Realiza las pruebas en directo con TALKER iniciado. Launcher inicia el proxy en el puerto 8000; el Bridge utiliza el 8001. Al actualizar desde betas anteriores, detén ambos servicios antes de actualizar. Launcher adapta los endpoints predeterminados antiguos sin modificar tu .env privado. Los modelos opcionales de voz pueden seguir preparándose cuando el Bridge ya está disponible.
+
+
+**Elegir un endpoint (muy recomendado):** en Studio, abre Modelos y LLM, despliega Endpoints y ruta de Mirrowel y abre el enlace oficial del modelo. En la web del proveedor, en Providers, pulsa **Latency** para ordenar de menor a mayor. Entre los endpoints seleccionables de **0,7 segundos (700 ms)** o menos, elige el de menor **precio de tokens de entrada**. Vuelve a Studio, selecciona ese endpoint y pulsa Guardar y reiniciar Mirrowel; Studio lo gestiona automáticamente. Si ninguno cumple, deja la ruta automática o compara de nuevo más tarde.
 
 ### 9. Inicia el juego
 
