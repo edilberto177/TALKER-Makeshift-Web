@@ -10,13 +10,13 @@ You need 64-bit Windows and the game installed in MO2.
 
 ### 1. Download Makeshift
 
-Visit the official Makeshift GitHub Releases page. Download the latest Makeshift ZIP from Assets (not Source code), then extract it. It contains two ZIP files: one for MO2 and one for the Bridge.
+Visit the official GitHub Releases page, download the latest Makeshift ZIP from the Assets section, and extract it. It contains two ZIP files: one for MO2 and one for the Bridge, plus MO2 name metadata (`.zip.meta`). Keep the metadata beside the MO2 ZIP.
 
 [Download on GitHub](https://github.com/edilberto177/TALKER-Makeshift/releases)
 
 ### 2. Install the mod in MO2
 
-Install `TALKER_Makeshift_v1.0_MO2.zip` using MO2’s Install a new mod from an archive option. Enable Makeshift. **Disable all other versions and forks of TALKER. Makeshift must be the only active TALKER mod.**
+Install `TALKER_Makeshift_v1.0_MO2.zip` using MO2’s Install a new mod from an archive option. Keep `TALKER_Makeshift_v1.0_MO2.zip.meta` beside the archive; MO2 should suggest the name **T.A.L.K.E.R. Makeshift**. If the metadata is missing, enter that name manually. Enable Makeshift. **Disable all other versions and forks of TALKER. Makeshift must be the only active TALKER mod.**
 
 ### 3. Extract the Bridge
 
@@ -34,7 +34,7 @@ py -3.12 --version
 
 ### 5. Prepare TALKER
 
-In the extracted Bridge folder, run `PREPARE_TALKER.cmd`. Wait until it reports Setup complete.
+In the extracted Bridge folder, run `PREPARE_TALKER.cmd`. Wait until it reports Setup complete. The required MiniLM model and recommended Local Whisper are prepared automatically. TALKER selects a compatible GPU or falls back to CPU; no API key or manual hardware choice is required. Existing cloud STT selections are preserved. The first download can take several minutes; no administrator privileges or Hugging Face account are required for normal installation.
 
 ### 6. Install the LLM proxy
 
@@ -46,11 +46,11 @@ Download and install Mirrowel’s LLM API Key Proxy. You do not need to open or 
 
 ### 7. Open Launcher
 
-Run `ABRIR_TALKER_LAUNCHER.cmd` inside the Bridge folder. Select the installed Makeshift mod folder and the proxy installation folder in Launcher settings. Save the paths and click **Start TALKER**.
+Run `ABRIR_TALKER_LAUNCHER.cmd` inside the Bridge folder. In Launcher settings, use Browse to choose the MO2 mod folder containing `gamedata` and `bin`, and the proxy folder containing `proxy_app.exe` or `src/proxy_app/main.py`. Save the paths.
 
 ### 8. Configure Studio
 
-Click **Open Studio** in Launcher and follow its setup guide to purchase API credits, configure your API key and LLM, and set up voice and microphone settings.
+Click **Start TALKER** in Launcher first. Wait until the Bridge is online, then click **Open Studio** and follow its setup guide to purchase API credits, configure your API key and main LLM. DeepSeek V4.1 Flash is the recommended conversation model. Memory consolidation reuses the main model by default; a separate Gemini Flash-Lite or custom model is optional. Select Local Whisper (recommended) or Groq for the microphone. Local Whisper is automatically prepared and verified; retry if preparation fails. After the first successful Bridge startup, Studio can also be opened with TALKER stopped. Run live tests with TALKER running. The proxy uses port 8000 and is started by Launcher; the Bridge uses port 8001. When updating from earlier betas, stop both services before updating. Launcher adapts the previous default endpoints without changing your private .env. Optional voice models may continue preparing after the Bridge is available.
 
 ### 9. Launch the game
 
@@ -128,13 +128,13 @@ Necesitas Windows de 64 bits y el juego instalado en MO2.
 
 ### 1. Descarga Makeshift
 
-Entra en las Releases del GitHub oficial de Makeshift. Descarga el ZIP de la versión más reciente desde Assets (no Source code) y descomprímelo. Contiene dos archivos ZIP: uno para MO2 y otro para el Bridge.
+Entra en la página oficial de Releases de GitHub, descarga el ZIP de la versión más reciente de Makeshift desde la sección Assets y descomprímelo. Contiene dos archivos ZIP: uno para MO2 y otro para el Bridge, más los metadatos de nombre de MO2 (`.zip.meta`). Mantén los metadatos junto al ZIP de MO2.
 
 [Descargar en GitHub](https://github.com/edilberto177/TALKER-Makeshift/releases)
 
 ### 2. Instala el mod en MO2
 
-Instala `TALKER_Makeshift_v1.0_MO2.zip` con la opción de instalar un mod desde un archivo de MO2. Activa Makeshift. **Desactiva todas las demás versiones y forks de TALKER. Makeshift debe ser el único TALKER activo.**
+Instala `TALKER_Makeshift_v1.0_MO2.zip` con la opción de instalar un mod desde un archivo de MO2. Mantén `TALKER_Makeshift_v1.0_MO2.zip.meta` junto al ZIP; MO2 debería proponer el nombre **T.A.L.K.E.R. Makeshift**. Si faltan los metadatos, introduce ese nombre manualmente. Activa Makeshift. **Desactiva todas las demás versiones y forks de TALKER. Makeshift debe ser el único TALKER activo.**
 
 ### 3. Extrae el Bridge
 
@@ -152,7 +152,7 @@ py -3.12 --version
 
 ### 5. Prepara TALKER
 
-En la carpeta extraída del Bridge, ejecuta `PREPARE_TALKER.cmd`. Espera hasta que aparezca Setup complete.
+En la carpeta extraída del Bridge, ejecuta `PREPARE_TALKER.cmd`. Espera hasta que aparezca Setup complete. Aquí se preparan automáticamente MiniLM y Whisper local (recomendado). TALKER selecciona una GPU compatible o recurre a CPU; no necesita clave API ni elección manual de hardware. Se conserva cualquier STT en la nube ya configurado. La primera descarga puede tardar varios minutos; normalmente no requiere permisos de administrador ni cuenta de Hugging Face.
 
 ### 6. Instala el proxy LLM
 
@@ -164,11 +164,11 @@ Descarga e instala LLM API Key Proxy de Mirrowel. No hace falta abrirlo ni confi
 
 ### 7. Abre Launcher
 
-Ejecuta `ABRIR_TALKER_LAUNCHER.cmd` en la carpeta Bridge. Selecciona la carpeta del mod Makeshift instalado y la carpeta de instalación del proxy en los ajustes de Launcher. Guarda las rutas y pulsa **Start TALKER**.
+Ejecuta `ABRIR_TALKER_LAUNCHER.cmd` en la carpeta Bridge. En los ajustes de Launcher, usa Examinar para seleccionar la carpeta del mod de MO2 que contiene `gamedata` y `bin`, y la carpeta del proxy que contiene `proxy_app.exe` o `src/proxy_app/main.py`. Guarda las rutas.
 
 ### 8. Configura Studio
 
-Pulsa **Open Studio** en Launcher y sigue su guía para comprar crédito API, configurar tu clave API y LLM, y ajustar la voz y el micrófono.
+Pulsa primero **Start TALKER** en Launcher. Espera a que el Bridge esté conectado; después pulsa **Open Studio** y sigue su guía para comprar crédito API, configurar tu clave API y LLM principal. DeepSeek V4.1 Flash es el modelo conversacional recomendado. La consolidación de memoria reutiliza el principal por defecto; Gemini Flash-Lite o un modelo propio son opcionales. Selecciona Whisper local (recomendado) o Groq para el micrófono. Whisper se prepara y verifica automáticamente; reintenta si falla. Después del primer arranque correcto del Bridge, Studio también se puede abrir con TALKER detenido. Realiza las pruebas en directo con TALKER iniciado. Launcher inicia el proxy en el puerto 8000; el Bridge utiliza el 8001. Al actualizar desde betas anteriores, detén ambos servicios antes de actualizar. Launcher adapta los endpoints predeterminados antiguos sin modificar tu .env privado. Los modelos opcionales de voz pueden seguir preparándose cuando el Bridge ya está disponible.
 
 ### 9. Inicia el juego
 
@@ -235,3 +235,10 @@ No se garantiza la compatibilidad con todas las combinaciones de mods. Makeshift
 **¿Cómo informo de un error?**
 
 Genera un ZIP de diagnóstico desde Studio o Bridge, revisa que no incluya información privada y adjúntalo a una incidencia de GitHub con los pasos para reproducirlo.
+
+
+## Updating / Actualización
+
+**English:** Stop TALKER and close the game before checking Updates in Launcher. If an intact beta.2 installation cannot update because of modified files, extract the new Bridge ZIP into a separate temporary folder and run `REPAIR_TALKER.cmd` there. Select the original public release ZIP and the existing Bridge and MO2 mod folders. The repair preserves user data, backs up managed changes, and removes only known retired files whose hashes match. Unknown files or mismatched release markers may require a clean manual installation; keep a backup and do not delete user data.
+
+**Español:** Detén TALKER y cierra el juego antes de buscar actualizaciones en Launcher. Si la actualización de beta.2 falla por archivos modificados, extrae el ZIP nuevo del Bridge en una carpeta temporal aparte y ejecuta `REPAIR_TALKER.cmd` desde allí. Selecciona el ZIP público original y las carpetas existentes del Bridge y del mod MO2. La reparación conserva los datos personales, respalda los cambios gestionados y solo retira archivos obsoletos conocidos cuyo hash coincide. Los archivos desconocidos o los marcadores de versiones incompatibles pueden requerir una instalación limpia manual; conserva una copia de seguridad.

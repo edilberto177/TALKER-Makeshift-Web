@@ -87,6 +87,16 @@ window.TALKER_DOSSIERS = [
           "El sistema limita los barks a 120 caracteres y pide frases completas. La reproducción comprueba el estado y la distancia al iniciar nuevas líneas; una línea ya iniciada no se corta por cruzar el radio.",
           "The system instructs barks to stay within 120 characters and use complete sentences. Playback checks state and distance at new line starts; crossing the radius does not cut an already-started line."
         ]
+      },
+      {
+        "title": [
+          "Ayuda y alerta",
+          "Assistance and alert"
+        ],
+        "body": [
+          "Los NPC pueden ayudar al jugador frente a atacantes verificados, reevaluar peligros residuales y solicitar fuego contra un hostil visible. La IA nativa mantiene el control del combate; no se garantiza que dispare ni que elimine al enemigo.",
+          "NPCs can assist against verified attackers, reevaluate residual danger and request fire at a visible hostile. Native AI retains combat control; firing or defeating the enemy is not guaranteed."
+        ]
       }
     ],
     "stats": [
@@ -213,8 +223,18 @@ window.TALKER_DOSSIERS = [
           "Controlled planning"
         ],
         "body": [
-          "El usuario puede configurar modelo, modo y presupuesto de decisiones autónomas. La planificación silenciosa no recibe las restricciones del texto hablado. No se garantiza una frecuencia ni resultados idénticos en todas las instalaciones.",
-          "Users can configure the autonomous decision model, mode and budget. Silent planners do not receive spoken-text constraints. Frequency and outcomes are not guaranteed across installations."
+          "Las decisiones autónomas usan el modelo principal; el usuario regula el presupuesto y los interruptores del MCM. No se garantiza la frecuencia de actividad ni el resultado de una decisión.",
+          "Autonomous decisions use the main LLM; the player controls budgets and MCM switches. Activity frequency and outcomes are not guaranteed."
+        ]
+      },
+      {
+        "title": [
+          "Actividad y adaptadores",
+          "Activities and adapters"
+        ],
+        "body": [
+          "El sistema conserva actividades y experiencias de NPC fuera de línea, acuerdos privados y rutas nativas verificadas. ALifePlus puede aportar estados y rutas cuando su API compatible está disponible. Project Inverno puede aportar contexto meteorológico si se activa en MCM; no modifica el clima.",
+          "The system retains offline NPC activities and experiences, private agreements and verified native routes. ALifePlus can supply states and routes when its compatible API is available. Project Inverno can supply weather context when enabled in MCM; it does not change the weather."
         ]
       }
     ],
@@ -248,8 +268,8 @@ window.TALKER_DOSSIERS = [
     "es": "Action Tool Callings",
     "en": "Action Tool Callings",
     "sub": [
-      "94 herramientas internas: la conversación puede convertirse en una acción real.",
-      "94 internal tools: conversation can become real action."
+      "98 identificadores internos de acción, disponibles según el contexto.",
+      "98 internal action IDs, available according to context."
     ],
     "cards": [
       {
@@ -268,8 +288,8 @@ window.TALKER_DOSSIERS = [
           "Context-aware capabilities"
         ],
         "body": [
-          "El conjunto final de herramientas anunciadas al modelo se adapta a las capacidades reales y contratos. Tres identificadores son decisiones semánticas del Bridge, no comandos directos para X-Ray. Los 94 identificadores no están disponibles simultáneamente.",
-          "The final tool set advertised to the model adapts to actual capabilities and contracts. Three IDs are Bridge-owned semantic decisions, not direct X-Ray commands. The 94 IDs are not simultaneously available."
+          "El catálogo contiene 98 identificadores únicos registrados, no 98 funciones simultáneamente accesibles. Tres son decisiones semánticas del Bridge; los alias y la respuesta sin acción no se cuentan aparte. Las guías a lugares y marcadores comparten una decisión en diálogo de un jugador.",
+          "The catalogue contains 98 unique registered action IDs, not 98 simultaneously exposed functions. Three are Bridge-owned semantic decisions; aliases and speech without action are not counted separately. Geographic guides to places and PDA pins share one decision in single-player dialogue."
         ]
       },
       {
@@ -278,14 +298,24 @@ window.TALKER_DOSSIERS = [
           "Intrinsic actions"
         ],
         "body": [
-          "Tocar guitarra, beber vodka o despiezar un mutante no son simples líneas de texto: requieren condiciones del mundo y ejecución compatible. Los regalos pueden requerir una entrega física posterior mediante Interaction Dot Marks.",
-          "Playing guitar, drinking vodka or harvesting a mutant is not just text: native conditions and compatible execution are required. Gifts may need a later physical handoff through Interaction Dot Marks."
+          "Guitarra, consumo de una bebida alcohólica propia y despiece de mutantes dependen de condiciones nativas. Los regalos requieren una entrega verificada; aceptar verbalmente no transfiere un objeto.",
+          "Guitar, drinking owned alcohol and harvesting mutants depend on native conditions. Gifts require verified handoff; verbal acceptance does not transfer an item."
+        ]
+      },
+      {
+        "title": [
+          "Acciones nuevas y actualizadas",
+          "New and updated actions"
+        ],
+        "body": [
+          "Acuerdos privados de actividad, permisos de canales de facción, reevaluación de alertas y fuego dirigido a un hostil verificado. No son órdenes incondicionales.",
+          "Private activity agreements, faction-channel access, alert reevaluation and directed fire at a verified hostile. None is an unconditional command."
         ]
       }
     ],
     "stats": [
       [
-        "94",
+        "98",
         "identificadores",
         "internal IDs"
       ],
@@ -438,6 +468,26 @@ window.TALKER_DOSSIERS = [
           "El mercado de tareas y las deliberaciones de grupo se apoyan en candidatos nativos. Los líderes pueden aceptar o abandonar tareas; revisiones de ausencia permiten advertir, dar margen o cerrar la pertenencia.",
           "Task markets and squad deliberation rely on native candidates. Leaders may accept or abandon tasks; absence reviews may warn, grant time or end membership."
         ]
+      },
+      {
+        "title": [
+          "Reservas y servicios por PDA",
+          "PDA bookings and services"
+        ],
+        "body": [
+          "Negocia por DM un encuentro, guía o escolta con el NPC real. Escuadras genéricas de hasta ocho miembros pueden desplazarse mediante rutas nativas verificadas; una reserva colectiva exige consentimiento y aprobación del comandante si procede. La ejecución y pago requieren un encuentro real. No hay teletransporte ni llegada garantizada.",
+          "Negotiate a meeting, guide or escort by DM with the actual NPC. Eligible generic squads of up to eight members can travel via verified native routes; collective bookings require consent and commander approval where applicable. Execution and payment require a real rendezvous. No teleportation or guaranteed arrival."
+        ]
+      },
+      {
+        "title": [
+          "Favores y recompensas",
+          "Favours and rewards"
+        ],
+        "body": [
+          "Un NPC puede ofrecer un favor gratuito y solicitar una recompensa tras una acción confirmada. Una recompensa voluntaria no crea una deuda automática; una promesa explícita incumplida puede motivar una reacción del personaje.",
+          "An NPC can offer a free favour and request a reward after a confirmed action. A voluntary reward creates no automatic debt; an unfulfilled explicit promise may motivate a character reaction."
+        ]
       }
     ],
     "stats": [],
@@ -459,8 +509,8 @@ window.TALKER_DOSSIERS = [
           "Your squad or theirs"
         ],
         "body": [
-          "Recluta a un NPC como compañero o acepta una invitación a una expedición ajena. Son relaciones diferentes: el jugador no se convierte automáticamente en líder de la escuadra que visita.",
-          "Recruit an NPC as a companion or accept an invitation into another squad. These are different relationships: the player does not automatically lead the squad they join."
+          "Recluta a un NPC para tu grupo o solicita entrar en su escuadra. El comandante real decide la admisión, incluso a prueba; no necesita votar con sus subordinados. Un miembro puede pedir permiso para servicios o invitaciones, no admitir al jugador por su cuenta.",
+          "Recruit an NPC into your team or request admission into theirs. The actual commander decides admission, including trials, without a squad vote. A subordinate can request permission for services or invitations, not admit the player independently."
         ]
       },
       {
@@ -489,8 +539,8 @@ window.TALKER_DOSSIERS = [
           "Group interaction"
         ],
         "body": [
-          "Las preguntas colectivas tienen radio configurable; deliberaciones de tarea y respuestas se ordenan sin suplantar la voz de otros miembros. La compatibilidad de cada orden depende de la modalidad de juego.",
-          "Group questions have a configurable radius; task deliberation and replies are scheduled without speaking for other members. Command compatibility depends on game mode."
+          "Las preguntas al grupo eligen interlocutores reales y programan respuestas sucesivas. Un NPC puede consultar a su escuadra sobre otros asuntos, pero la admisión la decide el líder.",
+          "Group questions select real respondents and schedule sequential replies. An NPC may consult their own squad on other matters, but admission is the commander’s decision."
         ]
       }
     ],
@@ -535,6 +585,16 @@ window.TALKER_DOSSIERS = [
         "body": [
           "Tocar la guitarra es una herramienta independiente sujeta a condiciones nativas. La sustitución de voces de hoguera y los tiempos de conversación tienen controles propios.",
           "Playing guitar is a separate tool subject to native conditions. Campfire voice replacement and conversation timing have dedicated controls."
+        ]
+      },
+      {
+        "title": [
+          "Prioridad del jugador",
+          "Player priority"
+        ],
+        "body": [
+          "PTT tiene prioridad sobre turnos autónomos pendientes; la fogata respeta el intervalo tras una conversación directa y la longitud configurada. La reproducción ya audible no se corta indiscriminadamente.",
+          "Push-to-talk takes priority over pending autonomous turns; campfires respect the cooldown after direct dialogue and configured length. Already audible playback is not indiscriminately cut off."
         ]
       }
     ],
@@ -600,6 +660,36 @@ window.TALKER_DOSSIERS = [
           "Radio manual, privacidad, sonido de respuesta y comunicaciones espontáneas tienen controles independientes.",
           "Manual radio, privacy, reply sound and spontaneous communication have independent controls."
         ]
+      },
+      {
+        "title": [
+          "News, Intel y canales",
+          "News, Intel and channels"
+        ],
+        "body": [
+          "News ofrece filtros de noticias generales, facción autorizada, no leídas y búsqueda. Intel separa información, acuerdos, SOS y PDAs recuperados. Los contactos pueden responder en privado cuando procede y los líderes verificados pueden conceder acceso a su canal de facción.",
+          "News offers all, authorized faction, unread and search filters. Intel separates information, agreements, SOS and recovered PDAs. Contacts may reply privately where appropriate; verified leaders can grant faction-channel access."
+        ]
+      },
+      {
+        "title": [
+          "Actividad y compromisos privados",
+          "Private activities and commitments"
+        ],
+        "body": [
+          "La incorporación a expediciones anunciadas y la negociación de actividades se realizan por conversación privada, vinculada a un plan real y términos actuales. Una propuesta no equivale a aceptar; la ausencia o el incumplimiento se revisan con el sistema de compromisos.",
+          "Joining announced expeditions and negotiating activities takes place through private conversation tied to a real plan and current terms. A proposal is not acceptance; absence or broken commitments are reviewed through the existing accountability system."
+        ]
+      },
+      {
+        "title": [
+          "Network y notificaciones",
+          "Network and notifications"
+        ],
+        "body": [
+          "Las reacciones a mensajes públicos ponderan NPC en línea y proximidad geográfica; los mensajes directos mantienen su destinatario. Hay límites y permisos de publicación, y las negociaciones sensibles pueden pasar a privado. El salto de línea, notificaciones y movimiento real siguen sujetos a comprobación dentro del juego.",
+          "Reactions to public posts weight online NPCs and geographical proximity; direct messages keep their recipient. Publication limits and permissions apply, and sensitive negotiations may move to private messages. Wrapping, notifications and physical movement still require in-game verification."
+        ]
       }
     ],
     "stats": [],
@@ -641,8 +731,8 @@ window.TALKER_DOSSIERS = [
           "Summary hierarchy"
         ],
         "body": [
-          "La primera compresión pasa a memoria de largo plazo. Después se crea un resumen intermedio; en ciclos posteriores se promociona el anterior y se comprime el nuevo lote. Límites de 900 y 6000 bytes UTF-8 respectivamente. El modelo de contexto se puede configurar por separado (ruta Gemini dedicada si se configura).",
-          "The first compression becomes long-term memory. A mid-term summary follows; later cycles promote the previous summary and compress the new batch. Limits are 900 and 6000 UTF-8 bytes respectively. The context model can be configured separately (dedicated Gemini route if configured)."
+          "La primera compresión pasa a largo plazo; los ciclos posteriores promocionan el resumen intermedio y comprimen el siguiente lote. Límites de 900 y 6000 bytes UTF-8 respectivamente. Por defecto se usa el LLM principal; Studio permite seleccionar Gemini Flash-Lite o un modelo personalizado exclusivamente para consolidación.",
+          "The first compression becomes long-term memory; later cycles promote the mid-term summary and compress the next batch. Limits are 900 and 6000 UTF-8 bytes respectively. The main LLM is used by default; Studio can select Gemini Flash-Lite or a custom model specifically for consolidation."
         ]
       },
       {
@@ -758,8 +848,8 @@ window.TALKER_DOSSIERS = [
           "Separate saves and index"
         ],
         "body": [
-          "El índice vectorial es una base derivada independiente, no la fuente de verdad del historial. Los checkpoints completos aún no están deduplicados entre sí. Para transferir partidas, conserva sus bases asociadas y realiza copias con juego y Bridge cerrados.",
-          "The vector index is a separate derived database, not the history source of truth. Full checkpoints are not yet deduplicated against each other. When moving saves, retain their associated databases and back up with game and Bridge closed."
+          "El índice vectorial live_memory_r556.sqlite3 es una base derivada independiente, no la fuente de verdad del historial. Los checkpoints completos aún no están deduplicados entre sí. Para transferir partidas, conserva sus bases asociadas y realiza copias con juego y Bridge cerrados.",
+          "The live_memory_r556.sqlite3 vector index is a separate derived database, not the history source of truth. Full checkpoints are not yet deduplicated against each other. When moving saves, retain their associated databases and back up with game and Bridge closed."
         ]
       },
       {
@@ -1081,8 +1171,8 @@ window.TALKER_DOSSIERS = [
           "Recognition & model"
         ],
         "body": [
-          "Entrada por texto o voz, rutas Whisper locales y Groq según configuración; el LLM se elige en Studio y puede haber modelos específicos para combate, ambiente o contexto. La voz del jugador y los idiomas regionales son configurables.",
-          "Text or voice input, local Whisper and Groq routes depending on setup; Studio selects the LLM and dedicated models can serve combat, ambience or context. Player speech and regional languages are configurable."
+          "Local Whisper es la opción recomendada y se prepara automáticamente; selecciona CUDA compatible o CPU INT8 como alternativa. Groq Whisper sigue disponible en la nube. El usuario elige idioma y servicio, no CPU/GPU manualmente.",
+          "Local Whisper is recommended and prepared automatically; compatible CUDA is selected or CPU INT8 used as fallback. Groq Whisper remains available as a cloud alternative. The user selects language and service, not CPU/GPU manually."
         ]
       },
       {
@@ -1101,8 +1191,8 @@ window.TALKER_DOSSIERS = [
           "Immersive subtitles"
         ],
         "body": [
-          "El sistema muestra hasta cuatro líneas de subtítulo bajo el NPC, revelado carácter a carácter y anclaje independiente de los pies; sombras y opciones de posición se conservan. HUD incluye etiquetas, iconos de voz, colores de facción y controles de visibilidad. El movimiento real y el renderizado requieren verificación en X-Ray.",
-          "The system displays up to four lines below the NPC, character-by-character reveal and independent foot anchoring; shadows and position controls persist. HUD includes tags, voice icons, faction colours and visibility options. Native motion and rendering still need X-Ray verification."
+          "Los subtítulos pueden mostrarse en HUD, debajo del NPC, en PDA o desactivarse según a quién se dirige el diálogo. Los avisos de combate usan texto inmediato; el renderizado, oclusión y HUD nativo requieren comprobación dentro del juego.",
+          "Subtitles can be shown in HUD, below the NPC, in PDA or disabled depending on who is addressed. Combat barks display immediate text; rendering, occlusion and native HUD still require in-game checks."
         ]
       },
       {
@@ -1182,8 +1272,8 @@ window.TALKER_DOSSIERS = [
           "Current scope"
         ],
         "body": [
-          "La radio del invitado hacia NPC, el canal de escuadra y los contratos del invitado tienen compatibilidad pendiente de verificar con anfitrión e invitado en X-Ray.",
-          "Guest-to-NPC radio, the squad channel and guest contracts still require compatibility verification with both host and guest in X-Ray."
+          "La compatibilidad xrRazom existente se conserva, pero el desarrollo reciente se ha centrado en un jugador. Las nuevas rutas de actividad y servicios no se anuncian como compatibles con invitados; se requiere validación real entre anfitrión e invitado.",
+          "Existing xrRazom compatibility is retained, but recent development has focused on single-player. New activity and service routes are not advertised as guest-compatible; real host/guest validation is required."
         ]
       }
     ],
@@ -1206,8 +1296,8 @@ window.TALKER_DOSSIERS = [
           "Launcher"
         ],
         "body": [
-          "Inicio y parada del Bridge, estado de conexión, herramientas adicionales, diagnóstico y consola cronológica con métricas de latencia y tokens cuando se dispone de ellas. La interfaz se mantiene compacta y suspende el sondeo de logs al minimizar.",
-          "Start and stop the Bridge, check connectivity, use extra tools, diagnostics and chronological console with latency and tokens when available. The interface stays compact and suspends log polling when minimized."
+          "Launcher inicia el proxy (8000) y el Bridge (8001), muestra diagnósticos y métricas y ofrece comprobación de actualizaciones Beta/Stable. Valida rutas independientes; el juego y servicios deben estar detenidos para instalar una actualización.",
+          "Launcher starts the proxy (8000) and Bridge (8001), shows diagnostics and metrics, and checks Beta/Stable updates. It validates separate installation paths; the game and services must be stopped before applying an update."
         ]
       },
       {
@@ -1216,8 +1306,8 @@ window.TALKER_DOSSIERS = [
           "Studio"
         ],
         "body": [
-          "Configuración de modelos y proveedores, voz y streaming, ajustes por idioma y guardado de voz independiente. Las credenciales pertenecen a la instalación local, no a esta web pública.",
-          "Configure models and providers, voices and streaming, regional settings and independent voice preferences. Credentials belong to the local installation, not this public website."
+          "Studio recomienda DeepSeek V4.1 Flash para conversación; acepta un modelo personalizado. La consolidación reutiliza el principal por defecto o permite un modelo separado. El primer arranque del Bridge es obligatorio antes de abrir Studio; después puede abrirse sin Bridge activo.",
+          "Studio recommends DeepSeek V4.1 Flash for conversation and supports a custom model. Consolidation uses the main model by default or an optional separate model. The first successful Bridge startup is required before Studio opens; offline Studio access is available afterwards."
         ]
       },
       {
@@ -1226,8 +1316,8 @@ window.TALKER_DOSSIERS = [
           "Budgets & optimization"
         ],
         "body": [
-          "Se conservan límites y prioridades de llamadas configurables. MiniLM comparte una instancia CPU con dos hilos intra-op por defecto; el indexador reduce trabajo cuando el jugador está ocupado. No se promete una mejora universal de FPS.",
-          "Configurable call limits and priorities are retained. MiniLM shares a CPU instance with two intra-op threads by default; indexing reduces work while the player is busy. No universal FPS improvement is promised."
+          "Se compactan los prompts, se reutilizan instrucciones estables para facilitar caching y se filtran capacidades y recuerdos relevantes. Los presupuestos de llamadas son configurables. MiniLM se ejecuta localmente y el trabajo de indexación se reduce cuando el jugador está ocupado. No se promete un ahorro fijo de tokens ni de FPS.",
+          "Prompts are compacted, stable instructions support prefix caching, and relevant capabilities and memories are filtered. Call budgets are configurable. MiniLM runs locally and indexing is reduced while the player is busy. No fixed token or FPS saving is promised."
         ]
       },
       {
@@ -1238,6 +1328,16 @@ window.TALKER_DOSSIERS = [
         "body": [
           "El MCM y los scripts incluyen opciones de HUD, cancelación de recarga, asistencia de escalada a compañeros, control de notificaciones, tecla de interacción y filtros de audio, según perfil. Los ZIP de diagnóstico permiten revisar errores sin publicar claves. Escape y algunos comportamientos nativos siguen pendientes de validación.",
           "MCM and scripts include HUD options, reload cancellation, companion climb assistance, notification controls, interaction keys and audio filters depending on profile. Diagnostic ZIPs help investigate errors without publishing keys. Escape and some native behaviours remain pending validation."
+        ]
+      },
+      {
+        "title": [
+          "Instalación y reparación",
+          "Installation and repair"
+        ],
+        "body": [
+          "PREPARE_TALKER.cmd prepara dependencias, MiniLM y Whisper local recomendado. El actualizador verifica archivos y permite restauración; conserva datos personales y elimina archivos gestionados obsoletos reconocidos. Una sustitución de beta.3 con el mismo tag requiere reparación manual para usuarios que ya estén en beta.3.",
+          "PREPARE_TALKER.cmd prepares dependencies, MiniLM and recommended Local Whisper. The updater verifies files and supports rollback; it preserves personal data and removes recognized obsolete managed files. A same-tag beta.3 replacement requires manual repair for users already on beta.3."
         ]
       }
     ],

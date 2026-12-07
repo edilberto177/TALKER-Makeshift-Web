@@ -4,8 +4,8 @@ window.TALKER_SYSTEMS = {
       "id": "social",
       "es": "Conversación y vida social",
       "en": "Conversation and social",
-      "intro_es": "No solo se habla: un intercambio significativo puede cambiar cómo te recuerda un NPC. Una pregunta al grupo puede recibir respuestas de varios personajes, por turnos.",
-      "intro_en": "Conversation can matter: a meaningful exchange may change how an NPC remembers you. Group questions may receive sequential answers."
+      "intro_es": "Las reacciones subjetivas y preguntas a grupos dependen del contexto real. La incorporación a una escuadra la decide su comandante.",
+      "intro_en": "Subjective reactions and group questions depend on verified context. Squad admission is a commander decision."
     },
     {
       "id": "gifts",
@@ -74,8 +74,8 @@ window.TALKER_SYSTEMS = {
       "id": "personal",
       "es": "Capacidades y objetivos personales",
       "en": "Personal capabilities and goals",
-      "intro_es": "Los personajes pueden tocar guitarra, beber, despiezar mutantes o ahorrar para un objeto, cuando su estado lo permite.",
-      "intro_en": "Characters can play guitar, drink, harvest mutants or save for an item, where their state permits."
+      "intro_es": "Guitarra, consumo de alcohol propio, despiece de mutantes y objetivos personales según el estado real del NPC.",
+      "intro_en": "Guitar, owned alcoholic drinks, mutant harvesting and personal goals depend on the NPC’s actual state."
     },
     {
       "id": "conflict",
@@ -105,13 +105,14 @@ window.TALKER_SYSTEMS = {
         "Gracias por confiar en mí.",
         "Thanks for trusting me."
       ],
-      "detail_es": "Se aplica a un intercambio directo y personalmente significativo, no a un saludo rutinario. Registra una percepción subjetiva (gratitud, respeto, cautela, etc.) tras conservar la respuesta hablada; no inventa un rescate ni una promesa cumplida."
+      "detail_es": "Se aplica a un intercambio directo y personalmente significativo, no a un saludo rutinario. Registra una percepción subjetiva (gratitud, respeto, cautela, etc.) tras conservar la respuesta hablada; no inventa un rescate ni una promesa cumplida.",
+      "summary_en": "Record meaningful subjective reaction, not objective facts."
     },
     {
       "id": "open_group_question",
       "group": "social",
-      "es": "Abrir una pregunta a varios interlocutores cercanos.",
-      "en": "Open the current semantic question to nearby real stalkers so several may answer sequentially. Decide the addressee from the WHOLE meaning of the CURRENT PLAYER LINE, never from keywords and never from the NPC's generated reply. When the current player intervention genuinely addresses multiple nearby people/the nearby group, use this action instead of respond_only: one NPC must not answer on behalf of everyone. Use respond_only when the meaning is directed only at this one NPC or is not actually a group question. question_summary must preserve the intended meaning without adding facts. Set gift_item_name only when the PLAYER is offering that item as a gift; TALKER selects actual nearby respondents and schedules them without simultaneous speech.",
+      "es": "Abrir una pregunta al grupo o consultar a la propia escuadra.",
+      "en": "Open the current semantic question to nearby real stalkers so several may answer sequentially. Decide the addressee from the WHOLE meaning of the CURRENT PLAYER LINE, never from keywords and never from the NPC's generated reply. When the current player intervention genuinely addresses multiple nearby people/the nearby group, use this action instead of respond_only: one NPC must not answer on behalf of everyone. Also use this action with consult_own_squad=true when YOU want to consult your own real squad about other matters, even if the player addressed only you. NEVER use it to decide player admission: the commander alone decides. Do not claim a vote occurred. Otherwise use respond_only for one-person dialogue. question_summary must preserve the intended meaning without adding facts. Set gift_item_name only when the PLAYER is offering that item as a gift; TALKER selects actual nearby respondents and schedules them without simultaneous speech.",
       "semantic": false,
       "aliases": [
         "open_player_question_to_group"
@@ -121,7 +122,8 @@ window.TALKER_SYSTEMS = {
         "¿Alguno de vosotros sabe qué pasó aquí?",
         "Does anyone here know what happened?"
       ],
-      "detail_es": "El modelo interpreta si la intervención realmente se dirige a varias personas. El runtime selecciona interlocutores cercanos y programa sus respuestas en secuencia; no permite que uno responda por todos."
+      "detail_es": "La intención de la frase actual determina si se dirige a varios NPC. El juego selecciona interlocutores reales y programa respuestas sucesivas. También permite consultar a la propia escuadra, pero la admisión del jugador la decide únicamente su comandante.",
+      "summary_en": "Ask nearby NPCs/consult squad; never seek admission votes."
     },
     {
       "id": "send_private_pda_note",
@@ -131,7 +133,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "dialogue",
-      "detail_es": "El destinatario debe estar en los contactos PDA verificados del emisor. Se comprueba identidad y estado de ambos antes de encolar la entrega; no supone animación nativa ni lectura física."
+      "detail_es": "El destinatario debe estar en los contactos PDA verificados del emisor. Se comprueba identidad y estado de ambos antes de encolar la entrega; no supone animación nativa ni lectura física.",
+      "summary_en": "Send private note to exact verified NPC contact."
     },
     {
       "id": "request_private_information",
@@ -141,13 +144,14 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "dialogue",
-      "detail_es": "La identidad solicitada debe coincidir con una entrada real del directorio y el contacto debe estar verificado. Abrir la consulta no publica una solicitud, ni revela información, ni efectúa un pago."
+      "detail_es": "La identidad solicitada debe coincidir con una entrada real del directorio y el contacto debe estar verificado. Abrir la consulta no publica una solicitud, ni revela información, ni efectúa un pago.",
+      "summary_en": "Open private inquiry about exact real stalker."
     },
     {
       "id": "accept_player_gift",
       "group": "gifts",
-      "es": "Registrar el compromiso de recibir un objeto fuera del comercio.",
-      "en": "Record one concrete PLAYER->NPC item-gift commitment outside native Trade. Use it when THIS INDIVIDUAL NPC genuinely accepts a gift the player offered directly to this NPC OR when this NPC explicitly asks the player to hand over one specific item. Never reinterpret a direct one-NPC gift as open_group_question merely because the NPC's generated reply mentions other people. Copy item_name from the live conversation/context as precisely as possible and quantity actually intended. TALKER validates the player's real inventory and recipient state; rejection means no commitment exists. This tool records intent only: it never transfers the item or opens Trade. Interaction Dot Marks performs and verifies the later physical handoff.",
+      "es": "Aceptar un nuevo regalo de objeto fuera del comercio.",
+      "en": "Record one concrete PLAYER->NPC item-gift commitment outside native Trade. Use it when THIS INDIVIDUAL NPC genuinely accepts a NEW unconditional gift the player offered directly to this NPC. A request for an item is speech until the player agrees to hand it over. Never use to drink, use, or acknowledge an already-owned or previously received item. Never reinterpret a direct one-NPC gift as open_group_question merely because the NPC's generated reply mentions other people. Copy item_name from the live conversation/context as precisely as possible and quantity actually intended. Decide from the offer, without knowing the player's inventory. TALKER checks privately; an unavailable item leaves only verbal acceptance. This tool records intent only: it never transfers the item or opens Trade. Interaction Dot Marks performs and verifies the later physical handoff.",
       "semantic": false,
       "aliases": [],
       "photo": "inventory",
@@ -155,13 +159,14 @@ window.TALKER_SYSTEMS = {
         "Toma este botiquín, es para ti.",
         "Here, this medkit is for you."
       ],
-      "detail_es": "Se registra la intención de recibir una cantidad concreta del inventario real. El objeto no se transfiere todavía: Interaction Dot Marks permite completar posteriormente la entrega física."
+      "detail_es": "Acepta una oferta genuina sin conocer mágicamente el inventario del jugador. La comprobación de disponibilidad es privada; si falta el objeto, solo queda la aceptación verbal. Interaction Dot Marks verifica la entrega posterior.",
+      "summary_en": "Accept a NEW player-to-NPC handoff, never consumption of NPC-owned items."
     },
     {
       "id": "accept_player_money_gift",
       "group": "gifts",
       "es": "Registrar el compromiso de recibir dinero fuera del comercio.",
-      "en": "Record one concrete PLAYER->NPC ruble-gift commitment outside native Trade. Use only when this NPC genuinely accepts an exact ruble amount from the player now. amount is the exact amount accepted. TALKER validates the live player balance and recipient; the tool records intent only and Interaction Dot Marks performs and verifies the later physical handoff.",
+      "en": "Record one concrete PLAYER->NPC ruble-gift commitment outside native Trade. Use only when this NPC genuinely accepts an exact ruble amount explicitly offered by the player as a gift. Never use to ask for a service fee. amount is the exact amount offered. TALKER validates the live player balance and recipient; the tool records intent only and Interaction Dot Marks performs and verifies the later physical handoff.",
       "semantic": false,
       "aliases": [],
       "photo": "trader",
@@ -169,7 +174,8 @@ window.TALKER_SYSTEMS = {
         "Te regalo 500 rublos.",
         "I want to give you 500 roubles."
       ],
-      "detail_es": "El saldo del jugador debe permitir la cantidad exacta aceptada. El compromiso no debita la cartera; requiere la entrega física posterior."
+      "detail_es": "El saldo del jugador debe permitir la cantidad exacta aceptada. El compromiso no debita la cartera; requiere la entrega física posterior.",
+      "summary_en": "Accept only cash explicitly offered as a gift; never a service fee."
     },
     {
       "id": "cancel_player_gift",
@@ -179,7 +185,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "inventory",
-      "detail_es": "Se selecciona un compromiso existente y todavía pendiente. No revierte entregas finalizadas ni inventa un identificador de compromiso."
+      "detail_es": "Se selecciona un compromiso existente y todavía pendiente. No revierte entregas finalizadas ni inventa un identificador de compromiso.",
+      "summary_en": "Cancel exact pending gift commitment before delivery."
     },
     {
       "id": "give_item_to_player",
@@ -193,7 +200,8 @@ window.TALKER_SYSTEMS = {
         "¿Te sobra una venda?",
         "Do you have a spare bandage?"
       ],
-      "detail_es": "Comprueba que el NPC posee las instancias exactas y transferibles. Si el objeto es ambiguo, de misión o no se puede entregar, la acción se rechaza; no equivale a una venta."
+      "detail_es": "Comprueba que el NPC posee las instancias exactas y transferibles. Si el objeto es ambiguo, de misión o no se puede entregar, la acción se rechaza; no equivale a una venta.",
+      "summary_en": "Give owned item outside Trade."
     },
     {
       "id": "give_money_to_player",
@@ -203,7 +211,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "trader",
-      "detail_es": "La cantidad procede de la cartera real del NPC. Se verifican fondos y cambios de saldo de ambos participantes; no equivale a fijar un precio comercial."
+      "detail_es": "La cantidad procede de la cartera real del NPC. Se verifican fondos y cambios de saldo de ambos participantes; no equivale a fijar un precio comercial.",
+      "summary_en": "Give exact amount from own funds outside Trade."
     },
     {
       "id": "recruit_npc",
@@ -219,7 +228,8 @@ window.TALKER_SYSTEMS = {
         "¿Quieres unirte a mi grupo?",
         "Want to join my squad?"
       ],
-      "detail_es": "La petición incorpora al NPC al grupo del jugador, si la acepta y la integración nativa lo permite. No incorpora al jugador al grupo del NPC."
+      "detail_es": "La petición incorpora al NPC al grupo del jugador, si la acepta y la integración nativa lo permite. No incorpora al jugador al grupo del NPC.",
+      "summary_en": "Join player companion team."
     },
     {
       "id": "dismiss_npc",
@@ -233,7 +243,8 @@ window.TALKER_SYSTEMS = {
         "Puedes dejar el grupo.",
         "You can leave the squad."
       ],
-      "detail_es": "Es la separación solicitada explícitamente por el jugador. Para una decisión propia del NPC se distingue la salida voluntaria de la traición hostil."
+      "detail_es": "Es la separación solicitada explícitamente por el jugador. Para una decisión propia del NPC se distingue la salida voluntaria de la traición hostil.",
+      "summary_en": "Dismiss current player companion."
     },
     {
       "id": "leave_player_squad",
@@ -247,7 +258,8 @@ window.TALKER_SYSTEMS = {
         "Será mejor que sigamos por separado.",
         "We should go our separate ways."
       ],
-      "detail_es": "El NPC decide terminar la pertenencia sin hacerse hostil. Se comprueba que X-Ray ya no lo considera compañero; no se aplica automáticamente una penalización de reputación."
+      "detail_es": "El NPC decide terminar la pertenencia sin hacerse hostil. Se comprueba que X-Ray ya no lo considera compañero; no se aplica automáticamente una penalización de reputación.",
+      "summary_en": "Voluntarily leave player squad without hostility."
     },
     {
       "id": "betray_player_squad",
@@ -257,53 +269,61 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "squad",
-      "detail_es": "La ruptura requiere una decisión de hostilidad real, no un simple enfado o desacuerdo. Se separa al NPC de la escuadra y se comprueba el estado nativo."
+      "detail_es": "La ruptura requiere una decisión de hostilidad real, no un simple enfado o desacuerdo. Se separa al NPC de la escuadra y se comprueba el estado nativo.",
+      "summary_en": "Leave player squad and become hostile."
     },
     {
       "id": "offer_player_npc_expedition",
       "group": "expedition",
-      "es": "Invitar al jugador a la expedición del NPC; no lo incorpora todavía.",
+      "es": "Ofrecer una invitación a una escuadra NPC.",
       "en": "Offer the player membership in this NPC commander's existing native group. This records a pending invitation only; it NEVER adds the player to the expedition in the same turn. Use it only when this NPC genuinely decides the social relationship, trust, obligations and current circumstances justify inviting the player now. Low or absent familiarity should carry substantial social uncertainty rather than implicit trust; meaningful confidence should feel earned through the relationship and verified circumstances. Low familiarity can justify caution but is not a mechanical threshold. TALKER does not hardcode a trust threshold, required test, minimum conversation count or admission procedure. A later player turn must explicitly accept the still-live invitation before join_npc_expedition can execute.",
       "semantic": false,
       "aliases": [
-        "invite_player_to_npc_expedition"
+        "invite_player_to_npc_expedition",
+        "invite_player_to_npc_squad"
       ],
       "photo": "squad",
       "example": [
         "¿Puedo acompañaros en vuestra expedición?",
         "Can I travel with your expedition?"
       ],
-      "detail_es": "Una oferta vigente permite al jugador decidir si quiere acompañar a la escuadra del NPC. Crear la invitación no altera todavía su pertenencia."
+      "detail_es": "El comandante puede emitir una invitación. Un subordinado solicita la aprobación del comandante. La invitación no incorpora al jugador hasta que exista aceptación mutua; las reservas PDA conservan sus propios términos.",
+      "summary_en": "Offer squad invitation; subordinate requests commander approval. Admission requires later acceptance."
     },
     {
       "id": "join_npc_expedition",
       "group": "expedition",
-      "es": "Aceptar una invitación vigente e incorporar al jugador.",
-      "en": "Accept the PLAYER into this NPC group's persistent TALKER expedition membership ONLY on a later turn after X-Ray publishes a still-live offer_player_npc_expedition invitation from this same commander and native squad, and the player's current utterance semantically accepts that invitation. This is not recruit_npc and it never creates an invitation. TALKER revalidates the exact pending offer, commander and squad immediately before membership changes.",
+      "es": "Admitir al jugador en una escuadra NPC.",
+      "en": "Admit the consenting player into your existing NPC-led squad now only after you personally decide to accept; assess trust, reputation, needs and risk. A request is not automatic approval. If you grant membership, select this action in the same response, including trials. Only the verified commander may use this action. Decide personally; never ask squadmates for approval or delegate admission. A subordinate directs the player to the actual commander. For ordinary direct speech no prior structured invitation is required. Set player_consents=true only for genuine mutual agreement; questions, counteroffers and uncertainty are not consent. Use respond_only while negotiating. Membership persists until departure, expulsion or squad loss. State agreed terms; never invent consent or votes. Legacy public PDA reservations retain their verified terms.",
       "semantic": false,
       "aliases": [
-        "player_joins_npc_expedition"
+        "player_joins_npc_expedition",
+        "player_joins_npc_squad"
       ],
       "photo": "squad",
       "example": [
         "Acepto, voy con vosotros.",
         "I accept; I am coming with you."
       ],
-      "detail_es": "Se acepta una invitación real y vigente a una expedición NPC. La ruta de invitado xrRazom emplea su propio contrato, no la inserción directa como miembro A-Life."
+      "detail_es": "El comandante real decide personalmente si acepta al jugador, incluso a prueba, considerando confianza y circunstancias. En diálogo directo no necesita una invitación estructurada previa; sí consentimiento mutuo. No se somete a votación.",
+      "summary_en": "Commander alone: if you personally accept, admit consenting player (trial included); player_consents=true."
     },
     {
       "id": "leave_npc_expedition",
       "group": "expedition",
       "es": "Finalizar la pertenencia a la expedición.",
-      "en": "End the player's persistent TALKER membership in this NPC-led expedition.",
+      "en": "End the player's persistent TALKER membership in this NPC-led squad.",
       "semantic": false,
-      "aliases": [],
+      "aliases": [
+        "player_leaves_npc_squad"
+      ],
       "photo": "squad",
       "example": [
         "Me separo de vuestra expedición.",
         "I am leaving your expedition."
       ],
-      "detail_es": "Se cierra la pertenencia a la expedición identificada; no equivale a reclutar o despedir a los miembros de esa escuadra."
+      "detail_es": "Se cierra la pertenencia a la expedición identificada; no equivale a reclutar o despedir a los miembros de esa escuadra.",
+      "summary_en": "End player membership in NPC squad."
     },
     {
       "id": "command_actor_squad",
@@ -319,7 +339,8 @@ window.TALKER_SYSTEMS = {
         "Que todo el grupo se ponga a cubierto.",
         "Everyone take cover."
       ],
-      "detail_es": "La orden se dirige al grupo del jugador. Los integrantes elegibles se determinan mediante el controlador real, no una lista inventada por el LLM."
+      "detail_es": "La orden se dirige al grupo del jugador. Los integrantes elegibles se determinan mediante el controlador real, no una lista inventada por el LLM.",
+      "summary_en": "Order eligible player companions under verified authority."
     },
     {
       "id": "order_squad_member",
@@ -335,7 +356,8 @@ window.TALKER_SYSTEMS = {
         "Dile a ese compañero que espere aquí.",
         "Tell that squad member to wait here."
       ],
-      "detail_es": "La orden identifica a un subordinado concreto y exige una ruta individual disponible. En escuadras compartidas xrRazom no se ofrece follow/regroup individual."
+      "detail_es": "La orden identifica a un subordinado concreto y exige una ruta individual disponible. En escuadras compartidas xrRazom no se ofrece follow/regroup individual.",
+      "summary_en": "Order one verified native squad subordinate."
     },
     {
       "id": "command_npc_squad",
@@ -351,7 +373,8 @@ window.TALKER_SYSTEMS = {
         "Ordena a tus hombres que mantengan posición.",
         "Tell your men to hold position."
       ],
-      "detail_es": "La autoridad del NPC y su escuadra real se comprueban antes de trasladar una orden a los miembros elegibles."
+      "detail_es": "La autoridad del NPC y su escuadra real se comprueban antes de trasladar una orden a los miembros elegibles.",
+      "summary_en": "Order all eligible native squad subordinates."
     },
     {
       "id": "follow",
@@ -367,7 +390,8 @@ window.TALKER_SYSTEMS = {
         "Sígueme.",
         "Follow me."
       ],
-      "detail_es": "Pide que el NPC siga al jugador. La ruta depende de que el interlocutor sea elegible para ese comportamiento nativo."
+      "detail_es": "Pide que el NPC siga al jugador. La ruta depende de que el interlocutor sea elegible para ese comportamiento nativo.",
+      "summary_en": "Follow player under valid authority and service terms."
     },
     {
       "id": "regroup",
@@ -383,7 +407,8 @@ window.TALKER_SYSTEMS = {
         "Reagrúpate conmigo.",
         "Regroup with me."
       ],
-      "detail_es": "Solicita volver a reunirse con el jugador mediante el controlador compatible. No genera teletransporte por sí sola."
+      "detail_es": "Solicita volver a reunirse con el jugador mediante el controlador compatible. No genera teletransporte por sí sola.",
+      "summary_en": "Regroup with player using companion controller."
     },
     {
       "id": "resume",
@@ -399,7 +424,8 @@ window.TALKER_SYSTEMS = {
         "Sigue andando conmigo.",
         "Keep following me."
       ],
-      "detail_es": "Reanuda el comportamiento de seguimiento existente. No crea una expedición o contrato nuevo."
+      "detail_es": "Reanuda el comportamiento de seguimiento existente. No crea una expedición o contrato nuevo.",
+      "summary_en": "Resume following player."
     },
     {
       "id": "wait",
@@ -415,7 +441,8 @@ window.TALKER_SYSTEMS = {
         "Espérame aquí.",
         "Wait here."
       ],
-      "detail_es": "Pide esperar mediante la lógica de compañeros, conservando el contexto de la orden previa cuando la ruta lo permite."
+      "detail_es": "Pide esperar mediante la lógica de compañeros, conservando el contexto de la orden previa cuando la ruta lo permite.",
+      "summary_en": "Wait here without leaving companion team."
     },
     {
       "id": "hold_position",
@@ -429,7 +456,8 @@ window.TALKER_SYSTEMS = {
         "Mantén esta posición.",
         "Hold this position."
       ],
-      "detail_es": "Solicita mantener la posición a través de la orden táctica correspondiente; el motor conserva la autoridad sobre la IA."
+      "detail_es": "Solicita mantener la posición a través de la orden táctica correspondiente; el motor conserva la autoridad sobre la IA.",
+      "summary_en": "Hold current position until further orders."
     },
     {
       "id": "take_cover",
@@ -443,7 +471,8 @@ window.TALKER_SYSTEMS = {
         "Busca cobertura.",
         "Take cover."
       ],
-      "detail_es": "Activa el comportamiento nativo de cobertura cuando existe un controlador compatible; no inventa una posición segura."
+      "detail_es": "Activa el comportamiento nativo de cobertura cuando existe un controlador compatible; no inventa una posición segura.",
+      "summary_en": "Take cover using available companion controller."
     },
     {
       "id": "patrol",
@@ -459,7 +488,8 @@ window.TALKER_SYSTEMS = {
         "Patrulla los alrededores.",
         "Patrol the area."
       ],
-      "detail_es": "Pide un modo de patrulla compatible con el estado del personaje; el motor resuelve el movimiento real."
+      "detail_es": "Pide un modo de patrulla compatible con el estado del personaje; el motor resuelve el movimiento real.",
+      "summary_en": "Patrol using companion controller."
     },
     {
       "id": "attack",
@@ -475,7 +505,8 @@ window.TALKER_SYSTEMS = {
         "Ataca al enemigo que tienes delante.",
         "Attack the enemy in front of you."
       ],
-      "detail_es": "Se utiliza contra un objetivo hostil que el juego identifica y permite atacar. Una frase por sí sola no acredita una baja."
+      "detail_es": "Se utiliza contra un objetivo hostil que el juego identifica y permite atacar. Una frase por sí sola no acredita una baja.",
+      "summary_en": "Attack verified hostile target."
     },
     {
       "id": "crouch",
@@ -489,7 +520,8 @@ window.TALKER_SYSTEMS = {
         "Agáchate.",
         "Crouch."
       ],
-      "detail_es": "Solicita el modo agachado a través de la interfaz de compañero disponible."
+      "detail_es": "Solicita el modo agachado a través de la interfaz de compañero disponible.",
+      "summary_en": "Crouch using available native controller."
     },
     {
       "id": "prone",
@@ -505,7 +537,8 @@ window.TALKER_SYSTEMS = {
         "Túmbate.",
         "Lie prone."
       ],
-      "detail_es": "Solicita la postura tumbada si el controlador del juego permite ejecutarla."
+      "detail_es": "Solicita la postura tumbada si el controlador del juego permite ejecutarla.",
+      "summary_en": "Lie prone using available native controller."
     },
     {
       "id": "stand",
@@ -521,7 +554,8 @@ window.TALKER_SYSTEMS = {
         "Ponte de pie.",
         "Stand up."
       ],
-      "detail_es": "Solicita volver a la postura de pie; el estado nativo determina su ejecución."
+      "detail_es": "Solicita volver a la postura de pie; el estado nativo determina su ejecución.",
+      "summary_en": "Stand upright."
     },
     {
       "id": "loot_corpses",
@@ -535,7 +569,8 @@ window.TALKER_SYSTEMS = {
         "Revisa los cadáveres.",
         "Search the bodies."
       ],
-      "detail_es": "Activa el comportamiento de saqueo compatible; los objetos disponibles proceden del mundo real del juego."
+      "detail_es": "Activa el comportamiento de saqueo compatible; los objetos disponibles proceden del mundo real del juego.",
+      "summary_en": "Loot available corpses using companion controller."
     },
     {
       "id": "stop_looting",
@@ -549,7 +584,8 @@ window.TALKER_SYSTEMS = {
         "Deja de saquear.",
         "Stop looting."
       ],
-      "detail_es": "Finaliza el modo de saqueo, sin devolver automáticamente los objetos ya obtenidos."
+      "detail_es": "Finaliza el modo de saqueo, sin devolver automáticamente los objetos ya obtenidos.",
+      "summary_en": "Stop corpse looting; retain companion control."
     },
     {
       "id": "move_direction",
@@ -563,7 +599,8 @@ window.TALKER_SYSTEMS = {
         "Muévete a mi izquierda.",
         "Move to my left."
       ],
-      "detail_es": "El desplazamiento usa una dirección relativa al jugador y el controlador nativo. No es un marcador de teletransporte."
+      "detail_es": "El desplazamiento usa una dirección relativa al jugador y el controlador nativo. No es un marcador de teletransporte.",
+      "summary_en": "Move specified distance in player-relative direction."
     },
     {
       "id": "return_items",
@@ -579,7 +616,8 @@ window.TALKER_SYSTEMS = {
         "Devuélveme lo que te presté.",
         "Return what I lent you."
       ],
-      "detail_es": "Solo puede devolver bienes del jugador que el NPC tenga realmente gestionados o asignados según la ruta correspondiente."
+      "detail_es": "Solo puede devolver bienes del jugador que el NPC tenga realmente gestionados o asignados según la ruta correspondiente.",
+      "summary_en": "Return items managed for player."
     },
     {
       "id": "escort_player",
@@ -595,7 +633,8 @@ window.TALKER_SYSTEMS = {
         "¿Me acompañas un rato?",
         "Will you escort me for a while?"
       ],
-      "detail_es": "Se acuerda una escolta temporal o recíproca. Las condiciones del servicio, destino y llegada se verifican; no convierte al NPC permanentemente en compañero."
+      "detail_es": "Se acuerda una escolta temporal o recíproca. Las condiciones del servicio, destino y llegada se verifican; no convierte al NPC permanentemente en compañero.",
+      "summary_en": "Accompany player temporarily under agreed terms; no membership."
     },
     {
       "id": "pause_escort",
@@ -605,7 +644,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "squad",
-      "detail_es": "Requiere una escolta vigente y la mantiene como contrato pausado, no como nuevo servicio."
+      "detail_es": "Requiere una escolta vigente y la mantiene como contrato pausado, no como nuevo servicio.",
+      "summary_en": "Pause escort without ending agreement."
     },
     {
       "id": "resume_escort",
@@ -615,7 +655,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "squad",
-      "detail_es": "Recupera el servicio previamente pausado y sus condiciones verificadas."
+      "detail_es": "Recupera el servicio previamente pausado y sus condiciones verificadas.",
+      "summary_en": "Resume same paused escort; no new agreement."
     },
     {
       "id": "end_escort",
@@ -625,51 +666,55 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "squad",
-      "detail_es": "Cierra la escolta identificada y devuelve al NPC a su rutina cuando corresponde. No inventa una llegada ni un cobro."
+      "detail_es": "Cierra la escolta identificada y devuelve al NPC a su rutina cuando corresponde. No inventa una llegada ni un cobro.",
+      "summary_en": "End escort; return to prior routine."
     },
     {
       "id": "lead_player",
       "group": "services",
-      "es": "Liderar temporalmente hacia un destino concreto, mediante favor gratuito o contrato de pago comprobado.",
-      "en": "Take temporary physical lead toward a specific real destination already justified by the current situation or agreement. Supply location; never invent or randomly choose a route. A whole region/map (especially the region you are already standing in) is NOT a destination: ask which specific camp, landmark or place within it first. Choose service_price=free explicitly for a favour, or match the exact verified paid compensation contract. For a paid immediate guide use a lead_player compensation contract, NOT schedule_service unless a real future appointment was explicitly agreed. Never claim the NPC has started walking until the execution is confirmed.",
+      "es": "Guiar al jugador a un lugar conocido.",
+      "en": "In regular single-player dialogue, lead_player_to_location selects either an exact known place or a verified PDA pin. A free favour or exact agreed contract is required. Commander approval is required when the subordinate lacks authority. Take temporary physical lead toward a specific real destination already justified by the current situation or agreement. Supply location; never invent or randomly choose a route. A whole region/map (especially the region you are already standing in) is NOT a destination: ask which specific camp, landmark or place within it first. Choose service_price=free explicitly for a favour, or match the exact verified paid compensation contract. For a paid immediate guide use a lead_player compensation contract, NOT schedule_service unless a real future appointment was explicitly agreed. Never claim the NPC has started walking until the execution is confirmed.",
       "semantic": false,
       "aliases": [
-        "guide_player_to_location"
+        "lead_player_to_location"
       ],
       "photo": "squad",
       "example": [
         "¿Puedes llevarme a un asentamiento que conozcas?",
         "Can you take me to a settlement you know?"
       ],
-      "detail_es": "Selecciona una ruta de guía hasta un destino concreto conocido. El favor gratuito o contrato remunerado exige aceptación previa."
+      "detail_es": "La herramienta de diálogo lead_player_to_location unifica lugares conocidos y marcadores PDA verificados. El guía acepta el favor gratuito o contrato remunerado exacto; los desplazamientos que exceden la autoridad de un subordinado requieren aprobación de su comandante.",
+      "summary_en": "Guide to known place/verified offered PDA pin; never a person."
     },
     {
       "id": "guide_to_target",
       "group": "services",
-      "es": "Guiar físicamente a un objetivo verificado, mediante favor gratuito o contrato de pago exacto.",
-      "en": "Guide the player physically toward one verified X-Ray target_id supplied in context. Call only after the character has actually agreed; an unexplained request from someone with no authority normally merits a question or negotiation first. Choose service_price=free explicitly for a favour, or match the exact verified paid compensation contract.",
+      "es": "Guiar al jugador hasta un NPC verificado.",
+      "en": "The dialogue alias lead_player_to_npc follows a verified person, not a geographical destination. Guide the player physically toward one verified X-Ray target_id supplied in context. Call only after the character has actually agreed; an unexplained request from someone with no authority normally merits a question or negotiation first. Choose service_price=free explicitly for a favour, or match the exact verified paid compensation contract.",
       "semantic": false,
       "aliases": [
-        "guide_player_to_target"
+        "lead_player_to_npc"
       ],
       "photo": "squad",
-      "detail_es": "El objetivo debe existir y estar verificado. La ejecución depende del contrato exacto y del estado del guía."
+      "detail_es": "La decisión de diálogo lead_player_to_npc sigue a una persona concreta, incluido el comandante de la escuadra. No equivale a guiar a un lugar. Se comprueba el objetivo, el acuerdo y, cuando proceda, la autorización.",
+      "summary_en": "Lead player to verified NPC (including commander), tracking position; never a place."
     },
     {
       "id": "guide_to_pda_pin",
       "group": "services",
-      "es": "Guiar al marcador PDA referenciado, si está disponible y existe acuerdo gratuito o remunerado verificado.",
-      "en": "Guide the player to the currently referenced/selected PDA pin supplied by X-Ray. Call only when the verified spatial context says a pin is available and after the NPC has voluntarily agreed. Choose service_price=free explicitly for a favour, or match the exact verified paid compensation contract.",
+      "es": "Ejecutar la guía a un marcador PDA verificado.",
+      "en": "Internal executor and compatibility ID. In normal single-player dialogue choose lead_player_to_location with the verified pin_id instead of a separate geographical tool. Guide the player to the currently referenced/selected PDA pin supplied by X-Ray. Call only when the verified spatial context says a pin is available and after the NPC has voluntarily agreed. Choose service_price=free explicitly for a favour, or match the exact verified paid compensation contract.",
       "semantic": false,
       "aliases": [
-        "guide_player_to_pda_pin"
+        "lead_player_to_pda_pin"
       ],
       "photo": "squad",
       "example": [
         "Llévame hasta el marcador que te acabo de enseñar.",
         "Guide me to the marker I just showed you."
       ],
-      "detail_es": "El marcador debe estar disponible en el contexto autorizado. La guía física exige acuerdo gratuito o remunerado validado."
+      "detail_es": "Es un identificador interno de ejecución y compatibilidad: en diálogo normal de un jugador se selecciona lead_player_to_location con un pin_id verificado, no una tercera herramienta geográfica separada.",
+      "summary_en": "Physically lead player to a verified PDA map marker under agreed terms."
     },
     {
       "id": "pause_guide",
@@ -683,7 +728,8 @@ window.TALKER_SYSTEMS = {
         "Para un momento.",
         "Stop for a moment."
       ],
-      "detail_es": "Pausa la ruta activa y conserva el acuerdo identificado; no cancela ni cobra un nuevo servicio."
+      "detail_es": "Pausa la ruta activa y conserva el acuerdo identificado; no cancela ni cobra un nuevo servicio.",
+      "summary_en": "Pause guide without cancelling destination or agreement."
     },
     {
       "id": "resume_guide",
@@ -697,7 +743,8 @@ window.TALKER_SYSTEMS = {
         "Continuemos el viaje.",
         "Let us continue the journey."
       ],
-      "detail_es": "Continúa la ruta de guía que estaba pausada, sin inventar una nueva ubicación."
+      "detail_es": "Continúa la ruta de guía que estaba pausada, sin inventar una nueva ubicación.",
+      "summary_en": "Resume same paused guide and existing agreement."
     },
     {
       "id": "end_guide",
@@ -707,7 +754,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "squad",
-      "detail_es": "Finaliza el contrato de guía existente según sus condiciones. La finalización no equivale por sí sola a una llegada acreditada."
+      "detail_es": "Finaliza el contrato de guía existente según sus condiciones. La finalización no equivale por sí sola a una llegada acreditada.",
+      "summary_en": "End guide agreement; resume prior routine."
     },
     {
       "id": "schedule_service",
@@ -721,7 +769,8 @@ window.TALKER_SYSTEMS = {
         "¿Puedes llevarme mañana por 2000 rublos?",
         "Can you guide me tomorrow for 2000 roubles?"
       ],
-      "detail_es": "Concierta un servicio futuro, con hora del juego y condiciones explícitas. No basta con prometer llegar y no ejecuta de inmediato el servicio."
+      "detail_es": "Concierta un servicio futuro, con hora del juego y condiciones explícitas. No basta con prometer llegar y no ejecuta de inmediato el servicio.",
+      "summary_en": "Book exact future appointment; do not start early."
     },
     {
       "id": "plan_scheduled_arrival",
@@ -731,7 +780,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "dialogue",
-      "detail_es": "Planifica la salida para una cita ya registrada; la decisión es parte de la planificación del servicio, no prueba de llegada."
+      "detail_es": "Planifica la salida para una cita ya registrada; la decisión es parte de la planificación del servicio, no prueba de llegada.",
+      "summary_en": "Plan departure for verified appointment within time bounds."
     },
     {
       "id": "start_scheduled_service",
@@ -741,7 +791,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "dialogue",
-      "detail_es": "El contrato debe estar vigente, haberse alcanzado su momento y contar con la confirmación requerida. No abre un servicio no acordado."
+      "detail_es": "El contrato debe estar vigente, haberse alcanzado su momento y contar con la confirmación requerida. No abre un servicio no acordado.",
+      "summary_en": "Start exact appointment only when due and player ready."
     },
     {
       "id": "cancel_scheduled_service",
@@ -751,7 +802,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "dialogue",
-      "detail_es": "Cancela una cita identificada todavía pendiente; las condiciones de resolución dependen del contrato existente."
+      "detail_es": "Cancela una cita identificada todavía pendiente; las condiciones de resolución dependen del contrato existente.",
+      "summary_en": "Cancel pending appointment; no payment or refund implied."
     },
     {
       "id": "request_compensation",
@@ -767,7 +819,8 @@ window.TALKER_SYSTEMS = {
         "¿Cuánto cobrarías por llevarme allí?",
         "How much would you charge to guide me there?"
       ],
-      "detail_es": "Propone términos exactos de dinero, objeto o favor según la acción condicionada. La propuesta no acredita aceptación ni pago."
+      "detail_es": "Propone términos exactos de dinero, objeto o favor según la acción condicionada. La propuesta no acredita aceptación ni pago.",
+      "summary_en": "Propose service terms; no payment or execution implied."
     },
     {
       "id": "cancel_compensation",
@@ -777,7 +830,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "dialogue",
-      "detail_es": "Retira una compensación aún pendiente, sin efectuar automáticamente una transferencia."
+      "detail_es": "Retira una compensación aún pendiente, sin efectuar automáticamente una transferencia.",
+      "summary_en": "Withdraw payment demand; no payment implied."
     },
     {
       "id": "decline_service",
@@ -789,19 +843,21 @@ window.TALKER_SYSTEMS = {
         "decline_service_request"
       ],
       "photo": "dialogue",
-      "detail_es": "El NPC puede negarse a guiar o escoltar sin iniciar el servicio. Si ya hay un contrato pagado, exige resolverlo o devolver lo correspondiente."
+      "detail_es": "El NPC puede negarse a guiar o escoltar sin iniciar el servicio. Si ya hay un contrato pagado, exige resolverlo o devolver lo correspondiente.",
+      "summary_en": "Refuse requested service, not negotiate."
     },
     {
       "id": "accept_group_task",
       "group": "tasks",
-      "es": "Aceptar una tarea publicada por X-Ray para la escuadra, verificando líder, candidato y, en planificación autónoma, generación y revisión.",
+      "es": "Aceptar una tarea viable para la escuadra.",
       "en": "Commit your NPC-led squad to exactly one X-Ray-published TASK_CANDIDATE. Copy candidate_id exactly from GROUP_TASK_CANDIDATES or TASKBOARD_RECOMMENDATIONS; never invent or reconstruct it. During an autonomous background planner turn, also copy decision_generation and decision_revision exactly from the current structured context. TALKER revalidates exact planner ownership, membership, current commander, expiry, world facts, risk, reservation and native A-Life route before execution. For a PAID NPC task only, optionally accept specific member requests from GROUP_TASK_MEMBER_ECONOMY_PROPOSALS by copying accepted_member_offers as an array of exact offer IDs. Without this array no member receives a newly promised share. The agreed portions come out of the NPC leader's verified share, never a player's share or minted cash.",
       "semantic": false,
       "aliases": [
         "accept_task_for_squad"
       ],
       "photo": "pda",
-      "detail_es": "Valida el líder, escuadra y candidato de tarea publicado por el juego. En autonomía también exige la generación y revisión correctas."
+      "detail_es": "El comandante verifica el candidato nativo y la autoridad. En la escuadra del jugador no necesita una votación; los planes autónomos mantienen comprobaciones de generación y revisión.",
+      "summary_en": "Commander: initiate viable tasks via exact candidate_id; player squad needs no vote."
     },
     {
       "id": "abandon_group_task",
@@ -813,19 +869,22 @@ window.TALKER_SYSTEMS = {
         "abandon_squad_task"
       ],
       "photo": "pda",
-      "detail_es": "Opera sobre la tarea vigente de una escuadra autorizada, no sobre una misión inventada por el modelo."
+      "detail_es": "Opera sobre la tarea vigente de una escuadra autorizada, no sobre una misión inventada por el modelo.",
+      "summary_en": "Commander abandons current squad task."
     },
     {
       "id": "resolve_group_accountability",
       "group": "tasks",
       "es": "Resolver una revisión vigente de ausencia de una expedición: conceder margen, advertir, dar ultimátum, expulsar o aceptar la salida formal.",
-      "en": "Resolve the exact current expedition accountability review. Choose grant_grace, warn, ultimatum, expel or accept_formal_leave; record only the player’s actual commitment, and grant 0–30 minutes if appropriate. (Summary of schema and validation.)",
+      "en": "Review verified player absence from expedition.",
       "semantic": false,
       "aliases": [
-        "resolve_player_expedition_absence"
+        "resolve_player_expedition_absence",
+        "resolve_player_squad_absence"
       ],
       "photo": "pda",
-      "detail_es": "Aplica una decisión de responsabilidad a una revisión de ausencia existente: margen, advertencia, ultimátum, expulsión o salida formal según el estado."
+      "detail_es": "Aplica una decisión de responsabilidad a una revisión de ausencia existente: margen, advertencia, ultimátum, expulsión o salida formal según el estado.",
+      "summary_en": "Review verified player absence from expedition."
     },
     {
       "id": "mark_faction_base",
@@ -841,7 +900,8 @@ window.TALKER_SYSTEMS = {
         "¿Dónde está vuestra base? Márcala en mi PDA.",
         "Where is your base? Mark it on my PDA."
       ],
-      "detail_es": "La facción y la ubicación deben estar acreditadas en el contexto del NPC. Solo se marca una base que el sistema conoce realmente."
+      "detail_es": "La facción y la ubicación deben estar acreditadas en el contexto del NPC. Solo se marca una base que el sistema conoce realmente.",
+      "summary_en": "Mark verified faction base on player PDA."
     },
     {
       "id": "mark_known_location",
@@ -857,7 +917,8 @@ window.TALKER_SYSTEMS = {
         "Marca ese lugar en el mapa.",
         "Mark that location on the map."
       ],
-      "detail_es": "La ubicación debe estar entre los datos geográficos verificables. El marcador no revela una coordenada inventada por el LLM."
+      "detail_es": "La ubicación debe estar entre los datos geográficos verificables. El marcador no revela una coordenada inventada por el LLM.",
+      "summary_en": "Mark exact known location on player PDA."
     },
     {
       "id": "remember_shown_pda_entry",
@@ -871,13 +932,14 @@ window.TALKER_SYSTEMS = {
         "Mira esta entrada de mi PDA.",
         "Look at this entry on my PDA."
       ],
-      "detail_es": "El jugador enseña una entrada real y el NPC puede conservar su contenido autorizado. No puede recordar una entrada distinta por simple mención."
+      "detail_es": "El jugador enseña una entrada real y el NPC puede conservar su contenido autorizado. No puede recordar una entrada distinta por simple mención.",
+      "summary_en": "Remember exact PDA entry currently shown."
     },
     {
       "id": "check_pda_messages",
       "group": "pda",
-      "es": "Leer mensajes privados realmente pendientes.",
-      "en": "Check/read this NPC's actually pending private PDA messages now. Use only when the PLAYER is semantically asking this exact NPC to look at/check/read the PDA and the NPC agrees. TALKER exposes this tool only when verified pending messages exist; the game schedules the real read and use_pda presentation without fabricating message content.",
+      "es": "Consultar los mensajes de su PDA.",
+      "en": "Check this NPC's PDA when the player asks and the NPC agrees. Defer during combat or alert; walking, patrolling and resting are eligible. The game schedules the native gesture and reads real pending messages if present. Never claim a read completed before confirmation.",
       "semantic": false,
       "aliases": [
         "check_own_pda_messages"
@@ -887,7 +949,8 @@ window.TALKER_SYSTEMS = {
         "¿Puedes revisar tus mensajes?",
         "Can you check your messages?"
       ],
-      "detail_es": "Consulta los mensajes propios pendientes, bajo los permisos del sistema. No accede indiscriminadamente al buzón privado del jugador."
+      "detail_es": "Puede consultar su PDA cuando no está en combate ni alerta. La lectura y las animaciones dependen del contexto y de las restricciones de la ruta.",
+      "summary_en": "Check PDA; defer during alert or combat."
     },
     {
       "id": "reference_purchased_intel",
@@ -897,7 +960,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "pda",
-      "detail_es": "Recupera un informe previamente comprado al mismo testigo. Es una consulta de referencia, no una nueva compra ni una edición del informe."
+      "detail_es": "Recupera un informe previamente comprado al mismo testigo. Es una consulta de referencia, no una nueva compra ni una edición del informe.",
+      "summary_en": "Reference exact previously sold report; no new charge."
     },
     {
       "id": "travel_to_shared_location",
@@ -907,7 +971,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "pda",
-      "detail_es": "El personaje viaja hacia una ubicación previamente compartida y verificable; el motor resuelve la navegación."
+      "detail_es": "El personaje viaja hacia una ubicación previamente compartida y verificable; el motor resuelve la navegación.",
+      "summary_en": "Travel alone to exact shared PDA location; wait."
     },
     {
       "id": "travel_group_to_shared_location",
@@ -919,17 +984,19 @@ window.TALKER_SYSTEMS = {
         "lead_squad_to_shared_pda_location"
       ],
       "photo": "pda",
-      "detail_es": "Se requiere una escuadra con autoridad y destino compartido válido. La orden no constituye prueba de que todos hayan llegado."
+      "detail_es": "Se requiere una escuadra con autoridad y destino compartido válido. La orden no constituye prueba de que todos hayan llegado.",
+      "summary_en": "Lead verified group to exact shared PDA location; wait."
     },
     {
       "id": "publish_network_memory",
       "group": "pda",
       "es": "Publicar en la red PDA un recuerdo privado verificable del propio testigo, sujeto a candidato y autorización.",
-      "en": "Publish one exact verified private memory to the public PDA network during a TALKER network-sharing deliberation. Copy publication_id and memory_id exactly from the current structured context. TALKER revalidates that this exact witness owns the memory and that the publication candidate is due. Choose voice_style as YOUR NPC's preferred writing register. The final natural first-person PDA post is rendered from the verified facts (no unconstrained fabricated claims); call no tool if this NPC would keep the information private.",
+      "en": "Publish one exact verified private memory to its authorized PDA audience during a TALKER network-sharing deliberation. Copy publication_id and memory_id exactly from the current structured context. TALKER revalidates that this exact witness owns the memory and that the publication candidate is due. Choose voice_style as YOUR NPC's preferred writing register. Write post_text as a short first-person PDA post using ONLY the supplied verified facts; never invent names, locations, claims or private information; call no tool if this NPC would keep the information private.",
       "semantic": false,
       "aliases": [],
       "photo": "pda",
-      "detail_es": "Solo publica un recuerdo que el propio testigo puede ofrecer y que está autorizado. El informe conserva su procedencia y no convierte un rumor en verdad absoluta."
+      "detail_es": "Solo publica un recuerdo que el propio testigo puede ofrecer y que está autorizado. El informe conserva su procedencia y no convierte un rumor en verdad absoluta.",
+      "summary_en": "Publish verified owned memory to authorized audience using exact IDs."
     },
     {
       "id": "offer_network_information",
@@ -943,7 +1010,8 @@ window.TALKER_SYSTEMS = {
         "¿Qué sabes de ese stalker?",
         "What do you know about that stalker?"
       ],
-      "detail_es": "Una respuesta a solicitud pública o privada debe referirse a un informe propio autorizado. Puede ofrecerse gratis o hasta 5000 rublos; ofrecer no es cobrar ni entregar."
+      "detail_es": "Una respuesta a solicitud pública o privada debe referirse a un informe propio autorizado. Puede ofrecerse gratis o hasta 5000 rublos; ofrecer no es cobrar ni entregar.",
+      "summary_en": "Offer exact verified witness report, free or priced."
     },
     {
       "id": "warn_target_of_inquiry",
@@ -953,7 +1021,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "pda",
-      "detail_es": "El aviso requiere una consulta y un contacto PDA autorizado. Se intenta entregar de forma diferida, sin garantizar recepción ni lectura."
+      "detail_es": "El aviso requiere una consulta y un contacto PDA autorizado. Se intenta entregar de forma diferida, sin garantizar recepción ni lectura.",
+      "summary_en": "Warn exact inquiry target through authorized contact chain."
     },
     {
       "id": "play_guitar",
@@ -967,13 +1036,14 @@ window.TALKER_SYSTEMS = {
         "¿Puedes tocar algo con la guitarra?",
         "Can you play something on the guitar?"
       ],
-      "detail_es": "Requiere que el estado y la animación nativos sean compatibles. El instrumento y la situación deben permitir la acción; una frase no sustituye la animación."
+      "detail_es": "Requiere que el estado y la animación nativos sean compatibles. El instrumento y la situación deben permitir la acción; una frase no sustituye la animación.",
+      "summary_en": "Play guitar while resting at compatible spot."
     },
     {
       "id": "drink_vodka",
       "group": "personal",
-      "es": "Beber una unidad de vodka realmente poseída, si se confirma la ejecución.",
-      "en": "Physically drink one vodka that this NPC actually owns. Use only when this character genuinely decides to drink now; a player suggestion is not automatic obedience. Do not invent an item id or claim intoxication from prose. TALKER/X-Ray chooses and revalidates one exact owned vodka instance, runs the NPC's compatible native vodka-drinking state (including the active animpoint family when applicable), consumes exactly one native use only after the drink animation is stably verified, and records alcohol load only after X-Ray confirms the one-use decrement (or final-use disappearance). If there is no real vodka, combat starts, the state cannot run, or consumption cannot be confirmed, the action fails closed.",
+      "es": "Beber una bebida alcohólica propia.",
+      "en": "Historical ID: drink any compatible owned alcoholic consumable, including beer and modded drinks verified by native item properties. One confirmed use; no new gift is needed. Physically consume one use of an alcoholic drink this NPC actually owns. Use only when this character genuinely decides to drink now; a player suggestion is not automatic obedience. Supply action=drink_vodka and the normal speech/delivery fields only; no item ID, target, quantity or service_price. Do not invent an item id or claim intoxication from prose. TALKER/X-Ray chooses and revalidates one exact owned alcoholic drink, runs the NPC's compatible native vodka-drinking state (including the active Anthology animpoint family when applicable), consumes exactly one native use only after the drink animation is stably verified, and records alcohol load only after X-Ray confirms the one-use decrement (or final-use disappearance). If there is no owned alcoholic drink, combat starts, the state cannot run, or consumption cannot be confirmed, the action fails closed.",
       "semantic": false,
       "aliases": [],
       "photo": "camp",
@@ -981,7 +1051,8 @@ window.TALKER_SYSTEMS = {
         "¿Te apetece beber el vodka que tienes?",
         "Want to drink the vodka you have?"
       ],
-      "detail_es": "Comprueba que existe una unidad de vodka poseída; el consumo y su efecto dependen de la ejecución nativa y la configuración."
+      "detail_es": "El identificador histórico admite cualquier bebida alcohólica compatible que el NPC posea, no solo vodka. Consume un uso confirmado por el juego; no exige recibir otra botella ni confunde consumo con regalo. La animación depende del estado y del objeto.",
+      "summary_en": "Drink owned alcohol now; never accept_player_gift to drink."
     },
     {
       "id": "harvest_mutant_corpse",
@@ -995,7 +1066,8 @@ window.TALKER_SYSTEMS = {
         "¿Puedes despiezar ese mutante?",
         "Can you harvest that mutant?"
       ],
-      "detail_es": "El cadáver debe ser visible, verificable y elegible para el despiece. La acción usa la ruta de ejecución del juego, no crea botín por narración."
+      "detail_es": "El cadáver debe ser visible, verificable y elegible para el despiece. La acción usa la ruta de ejecución del juego, no crea botín por narración.",
+      "summary_en": "Harvest verified mutant corpse; share only as agreed."
     },
     {
       "id": "set_personal_purchase_goal",
@@ -1009,7 +1081,8 @@ window.TALKER_SYSTEMS = {
         "¿Qué equipo estás intentando conseguir?",
         "What gear are you trying to get?"
       ],
-      "detail_es": "Registra una meta de ahorro o búsqueda para una entrada del catálogo nativo. No crea el objeto ni lo compra de inmediato."
+      "detail_es": "Registra una meta de ahorro o búsqueda para una entrada del catálogo nativo. No crea el objeto ni lo compra de inmediato.",
+      "summary_en": "Set personal saving or seeking goal for exact item."
     },
     {
       "id": "clear_personal_purchase_goal",
@@ -1019,7 +1092,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "camp",
-      "detail_es": "Cancela el objetivo de adquisición identificado; no afecta inventarios por sí mismo."
+      "detail_es": "Cancela el objetivo de adquisición identificado; no afecta inventarios por sí mismo.",
+      "summary_en": "Cancel purchase goal without transferring items."
     },
     {
       "id": "sell_personal_goal_item",
@@ -1029,19 +1103,21 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "camp",
-      "detail_es": "Aprovecha una oportunidad de venta a un NPC cercano que busca ese objeto. Inventario, precio y dinero deben coincidir antes de efectuar la operación."
+      "detail_es": "Aprovecha una oportunidad de venta a un NPC cercano que busca ese objeto. Inventario, precio y dinero deben coincidir antes de efectuar la operación.",
+      "summary_en": "Sell owned item to verified nearby buyer seeking it."
     },
     {
       "id": "initiate_hostility",
       "group": "conflict",
-      "es": "Cambiar a hostilidad real contra una persona verificada.",
-      "en": "Deliberately make this independent NPC become genuinely hostile to one exact currently verified person. Call only when the character has actually crossed the line from anger, refusal, warning or threat into a real decision to treat that target as an enemy now. The target does not need to attack first: a credible immediate threat, severe provocation or repeated escalation can be enough when this character would genuinely choose violence. Copy target_id exactly from CURRENT_HOSTILITY_TARGETS. TALKER/X-Ray revalidate that the target is alive, nearby/perceivable and not already an enemy immediately before changing relations. Never call merely to sound intimidating, for hypothetical violence, or because one hostile word appeared; this is the LLM character's semantic decision from the full conflict context.",
+      "es": "Volverse hostil hacia una persona verificada.",
+      "en": "Deliberately make this independent NPC become genuinely hostile to one exact currently verified person. Call only when the character has actually crossed the line from anger, refusal, warning or threat into a real decision to treat that target as an enemy now. The target does not need to attack first: a credible immediate threat, severe provocation or repeated escalation can be enough when this character would genuinely choose violence. Copy target_id exactly from CURRENT_HOSTILITY_TARGETS. If helping the player against a VERIFIED RECENT ATTACKER OF PLAYER, own line of sight is not required; TALKER revalidates the attack evidence. Never substitute a nearby bystander. Otherwise normal nearby/perceivable checks apply. Never call merely to sound intimidating, for hypothetical violence, or because one hostile word appeared; this is the LLM character's semantic decision from the full conflict context.",
       "semantic": false,
       "aliases": [
         "become_hostile_to_target"
       ],
       "photo": "combat",
-      "detail_es": "Exige un objetivo real y una decisión presente de hacerse hostil; no se usa como simple expresión de disgusto."
+      "detail_es": "Puede reaccionar a una amenaza real o ayudar al jugador contra un atacante reciente acreditado, aunque no lo vea personalmente. No selecciona transeúntes ni garantiza que la IA nativa dispare.",
+      "summary_en": "Become hostile toward verified target."
     },
     {
       "id": "threaten_player",
@@ -1051,7 +1127,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "combat",
-      "detail_es": "Inicia el estado de amenaza no monetaria sin activar combate letal automáticamente. El estado se controla por separado del diálogo."
+      "detail_es": "Inicia el estado de amenaza no monetaria sin activar combate letal automáticamente. El estado se controla por separado del diálogo.",
+      "summary_en": "Threaten without demanding money or starting lethal combat."
     },
     {
       "id": "rob_player",
@@ -1061,17 +1138,19 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "combat",
-      "detail_es": "Registra una demanda de rublos concreta en el estado de atraco del juego. No realiza por sí sola el cobro."
+      "detail_es": "Registra una demanda de rublos concreta en el estado de atraco del juego. No realiza por sí sola el cobro.",
+      "summary_en": "Demand exact rubles through real robbery."
     },
     {
       "id": "strike_player_once",
       "group": "conflict",
-      "es": "Dar un único golpe nativo durante una amenaza o atraco; puede ser letal.",
-      "en": "Deliver exactly one native close-range weapon-melee reprimand to the player during the currently active TALKER threat/robbery. Use only when this character genuinely decides that one physical strike is warranted now. TALKER revalidates the live conflict, weapon animation support and executor, may let this NPC approach to melee range, then hands off to the native xrs_facer one-hit action. The native hit is not guaranteed non-lethal and may kill the player; do not call this if the character intends a harmless fake. Set conflict_after='continue' if the threat/robbery should remain active after the confirmed hit, or conflict_after='end' if this strike is the final reprimand and the squad should release the player immediately after the hit. TALKER executes that semantic choice only after confirming the native impact.",
+      "es": "Ejecutar un único golpe nativo al jugador.",
+      "en": "Deliver exactly one native close-range melee reprimand to the player; a verified independent NPC may initiate a brief nonlethal threat for the strike if none is active. Use only when this character genuinely decides that one physical strike is warranted now. TALKER revalidates the live conflict, weapon animation support and executor, may let this NPC approach to melee range, then hands off to the native xrs_facer one-hit action. The native hit is not guaranteed non-lethal and may kill the player; do not call this if the character intends a harmless fake. Set conflict_after='continue' if the threat/robbery should remain active after the confirmed hit, or conflict_after='end' if this strike is the final reprimand and the squad should release the player immediately after the hit. TALKER executes that semantic choice only after confirming the native impact.",
       "semantic": false,
       "aliases": [],
       "photo": "combat",
-      "detail_es": "Ejecuta un golpe nativo aislado dentro de un conflicto activo; no es una simulación verbal y puede tener consecuencias letales en el juego."
+      "detail_es": "Puede iniciar una amenaza breve para ejecutar una reprimenda física si el controlador y la animación son compatibles. El golpe se confirma por el impacto real y puede causar daño letal. No requiere necesariamente Mugging Squads.",
+      "summary_en": "Strike once using native melee; choose whether the threat continues."
     },
     {
       "id": "collect_mugging_payment",
@@ -1083,7 +1162,8 @@ window.TALKER_SYSTEMS = {
         "collect_active_robbery_demand"
       ],
       "photo": "combat",
-      "detail_es": "Requiere una demanda activa y una cantidad exacta acreditada; resuelve el pago, no genera una segunda demanda."
+      "detail_es": "Requiere una demanda activa y una cantidad exacta acreditada; resuelve el pago, no genera una segunda demanda.",
+      "summary_en": "Resolve existing robbery demand when player agrees to pay."
     },
     {
       "id": "force_collect_debt",
@@ -1095,7 +1175,8 @@ window.TALKER_SYSTEMS = {
         "seize_asset_for_debt_collection"
       ],
       "photo": "combat",
-      "detail_es": "La confiscación exige asignación de cobrador y activo verificable. No se contabiliza como pago al acreedor sin el recibo correspondiente."
+      "detail_es": "La confiscación exige asignación de cobrador y activo verificable. No se contabiliza como pago al acreedor sin el recibo correspondiente.",
+      "summary_en": "Confiscate eligible asset under verified debt collection assignment."
     },
     {
       "id": "end_nonlethal_conflict",
@@ -1105,7 +1186,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "combat",
-      "detail_es": "Cierra un estado vigente de amenaza o atraco sin efectuar cobro o escalar automáticamente a combate."
+      "detail_es": "Cierra un estado vigente de amenaza o atraco sin efectuar cobro o escalar automáticamente a combate.",
+      "summary_en": "End threat or robbery without payment or lethal combat."
     },
     {
       "id": "open_native_trade",
@@ -1119,7 +1201,8 @@ window.TALKER_SYSTEMS = {
         "¿Podemos comerciar?",
         "Can we trade?"
       ],
-      "detail_es": "En la ruta de invitado xrRazom, solicita abrir la sesión de comercio nativa en su cliente. Abrirla no cambia dinero ni posesiones."
+      "detail_es": "En la ruta de invitado xrRazom, solicita abrir la sesión de comercio nativa en su cliente. Abrirla no cambia dinero ni posesiones.",
+      "summary_en": "Open remote player native Trade interface."
     },
     {
       "id": "cancel_trade_cash_offer",
@@ -1129,7 +1212,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "trader",
-      "detail_es": "Retira dinero adicional autorizado para la sesión actual, no reembolsa transferencias ya ejecutadas."
+      "detail_es": "Retira dinero adicional autorizado para la sesión actual, no reembolsa transferencias ya ejecutadas.",
+      "summary_en": "Withdraw authorized extra cash for current Trade selection."
     },
     {
       "id": "cancel_trade_item_price",
@@ -1139,7 +1223,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "inventory",
-      "detail_es": "Restaura la condición de precio de la instancia negociada dentro de la sesión nativa."
+      "detail_es": "Restaura la condición de precio de la instancia negociada dentro de la sesión nativa.",
+      "summary_en": "Remove exact item price override in Trade."
     },
     {
       "id": "cancel_trade_selection_price",
@@ -1149,7 +1234,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "trader",
-      "detail_es": "Cancela los precios acordados de una selección de instancias y vuelve a las condiciones nativas correspondientes."
+      "detail_es": "Cancela los precios acordados de una selección de instancias y vuelve a las condiciones nativas correspondientes.",
+      "summary_en": "Remove total price override for current selection."
     },
     {
       "id": "forgive_trade_debt",
@@ -1163,7 +1249,8 @@ window.TALKER_SYSTEMS = {
         "¿Podemos dar la deuda por saldada?",
         "Can we call the debt settled?"
       ],
-      "detail_es": "El acreedor verificado puede condonar el saldo íntegro de una deuda activa con revisión exacta. No es un pago de dinero."
+      "detail_es": "El acreedor verificado puede condonar el saldo íntegro de una deuda activa con revisión exacta. No es un pago de dinero.",
+      "summary_en": "Creditor forgives entire outstanding verified debt."
     },
     {
       "id": "gift_npc_trade_item",
@@ -1173,7 +1260,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "inventory",
-      "detail_es": "El NPC ofrece una instancia propia a precio cero. La entrega solo queda acreditada al finalizar Trade y verificar los cambios reales."
+      "detail_es": "El NPC ofrece una instancia propia a precio cero. La entrega solo queda acreditada al finalizar Trade y verificar los cambios reales.",
+      "summary_en": "Offer exact owned item free in native Trade."
     },
     {
       "id": "gift_trade_item",
@@ -1183,7 +1271,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "inventory",
-      "detail_es": "El NPC acepta el objeto del jugador a precio cero dentro de la sesión Trade. La oferta no transfiere el objeto hasta cerrar la operación."
+      "detail_es": "El NPC acepta el objeto del jugador a precio cero dentro de la sesión Trade. La oferta no transfiere el objeto hasta cerrar la operación.",
+      "summary_en": "Accept exact player item free in native Trade."
     },
     {
       "id": "offer_trade_cash_loan",
@@ -1197,7 +1286,8 @@ window.TALKER_SYSTEMS = {
         "¿Puedes prestarme 1000 rublos?",
         "Can you lend me 1000 roubles?"
       ],
-      "detail_es": "Propone importe y condiciones de un préstamo. La deuda se crea después de comprobar el movimiento real de dinero."
+      "detail_es": "Propone importe y condiciones de un préstamo. La deuda se crea después de comprobar el movimiento real de dinero.",
+      "summary_en": "Propose exact funded cash loan and repayment terms."
     },
     {
       "id": "offer_trade_debt_repayment",
@@ -1211,7 +1301,8 @@ window.TALKER_SYSTEMS = {
         "Quiero devolverte parte de lo que te debo.",
         "I want to repay part of what I owe you."
       ],
-      "detail_es": "Identifica una deuda existente y propone un abono exacto. El saldo pendiente cambia tras verificar la transferencia."
+      "detail_es": "Identifica una deuda existente y propone un abono exacto. El saldo pendiente cambia tras verificar la transferencia.",
+      "summary_en": "Propose exact verified debt repayment; transfer not confirmed."
     },
     {
       "id": "offer_trade_item_credit",
@@ -1225,7 +1316,8 @@ window.TALKER_SYSTEMS = {
         "¿Puedo llevármelo y pagártelo mañana?",
         "Can I take it and pay you tomorrow?"
       ],
-      "detail_es": "Acuerda el importe y vencimiento de un objeto entregado a crédito. La deuda solo nace si la entrega física es acreditada."
+      "detail_es": "Acuerda el importe y vencimiento de un objeto entregado a crédito. La deuda solo nace si la entrega física es acreditada.",
+      "summary_en": "Offer verified owned item on credit; specify repayment terms."
     },
     {
       "id": "propose_trade_item_price",
@@ -1239,7 +1331,8 @@ window.TALKER_SYSTEMS = {
         "¿Me lo dejas por 1500 rublos?",
         "Would you take 1500 roubles for it?"
       ],
-      "detail_es": "El LLM propone o revisa el precio de una instancia real. Es una decisión semántica que TALKER traduce a una modificación validada de Trade."
+      "detail_es": "El LLM propone o revisa el precio de una instancia real. Es una decisión semántica que TALKER traduce a una modificación validada de Trade.",
+      "summary_en": "Counteroffer exact item price in Trade."
     },
     {
       "id": "propose_trade_selection_price",
@@ -1253,7 +1346,8 @@ window.TALKER_SYSTEMS = {
         "¿Cuánto por todo el lote?",
         "How much for the entire lot?"
       ],
-      "detail_es": "Negocia el total de una selección exacta, en vez de inventar precios de objetos no seleccionados. Es una decisión semántica previa a la modificación real."
+      "detail_es": "Negocia el total de una selección exacta, en vez de inventar precios de objetos no seleccionados. Es una decisión semántica previa a la modificación real.",
+      "summary_en": "Counteroffer total price for verified Trade selection."
     },
     {
       "id": "revise_trade_debt_due",
@@ -1267,7 +1361,8 @@ window.TALKER_SYSTEMS = {
         "¿Puedes darme más tiempo para pagar?",
         "Can you give me more time to repay?"
       ],
-      "detail_es": "Cambia el plazo de una deuda activa con identidad y revisión exactas del acreedor. No mueve dinero."
+      "detail_es": "Cambia el plazo de una deuda activa con identidad y revisión exactas del acreedor. No mueve dinero.",
+      "summary_en": "Creditor changes exact debt due date; no cash transfer."
     },
     {
       "id": "set_trade_cash_offer",
@@ -1277,7 +1372,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "trader",
-      "detail_es": "Autoriza efectivo extra del NPC para la selección de venta que está activa, sujeto a saldo y estado de sesión."
+      "detail_es": "Autoriza efectivo extra del NPC para la selección de venta que está activa, sujeto a saldo y estado de sesión.",
+      "summary_en": "Authorize agreed extra cash for current player-selling Trade selection."
     },
     {
       "id": "set_trade_item_price",
@@ -1287,7 +1383,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "inventory",
-      "detail_es": "Aplica el precio acordado a la instancia exacta de Trade cuando se valida. No acredita todavía el pago."
+      "detail_es": "Aplica el precio acordado a la instancia exacta de Trade cuando se valida. No acredita todavía el pago.",
+      "summary_en": "Accept exact negotiated item price and ownership direction."
     },
     {
       "id": "set_trade_selection_price",
@@ -1297,7 +1394,8 @@ window.TALKER_SYSTEMS = {
       "semantic": false,
       "aliases": [],
       "photo": "trader",
-      "detail_es": "Aplica los precios de toda la selección como transacción nativa coherente; no supone que la compraventa ya se haya completado."
+      "detail_es": "Aplica los precios de toda la selección como transacción nativa coherente; no supone que la compraventa ya se haya completado.",
+      "summary_en": "Accept exact total price for verified Trade selection."
     },
     {
       "id": "withdraw_trade_item_offer",
@@ -1307,7 +1405,52 @@ window.TALKER_SYSTEMS = {
       "semantic": true,
       "aliases": [],
       "photo": "inventory",
-      "detail_es": "Retira una contraoferta semántica sobre una instancia concreta y recupera su condición de precio nativa."
+      "detail_es": "Retira una contraoferta semántica sobre una instancia concreta y recupera su condición de precio nativa.",
+      "summary_en": "Withdraw exact item counteroffer; restore native price."
+    },
+    {
+      "id": "invite_player_to_faction_channel",
+      "group": "pda",
+      "photo": "pda",
+      "es": "Conceder acceso a un canal de facción.",
+      "detail_es": "Solo un líder de facción cuya autoridad ha sido verificada puede aprobar la incorporación al canal; el acceso se valida antes de concederse. No convierte al jugador en miembro de la facción.",
+      "aliases": [],
+      "semantic": false,
+      "summary_en": "Grant faction channel access only with verified authority.",
+      "en": "Accept or voluntarily grant channel access; only native verified faction leaders can authorize it."
+    },
+    {
+      "id": "lower_alert",
+      "group": "conflict",
+      "photo": "combat",
+      "es": "Reevaluar una alerta residual o terminar una amenaza.",
+      "detail_es": "Puede liberar una amenaza no letal verificada o reevaluar un peligro residual concreto. No borra amenazas reales ni fuerza la calma durante combate; requiere un contexto elegible.",
+      "aliases": [],
+      "semantic": false,
+      "summary_en": "Reevaluate an exact residual danger or release a verified nonlethal threat.",
+      "en": "Voluntarily reevaluate the exact verified residual danger, or release a verified non-monetary standoff. No action parameters. Do not ignore active threats or claim calm is already confirmed."
+    },
+    {
+      "id": "private_activity_reply",
+      "group": "pda",
+      "photo": "pda",
+      "es": "Responder a un acuerdo privado verificado.",
+      "detail_es": "Interpreta el DM actual para aceptar, rechazar, modificar o cancelar un acuerdo de actividad compatible: expediciones, reuniones, ayuda material, escoltas o cooperación en tareas. El acuerdo y la decisión deben estar verificados; una pregunta o una propuesta no son aceptación ni demuestran llegada o pago.",
+      "aliases": [],
+      "semantic": false,
+      "summary_en": "Commit verified private activity decision; proposals are not consent.",
+      "en": "Interpret the current private player message semantically; use only the verified activity and applicable decision. No action for interest, questions, ambiguity or conditions. Never claim payment, delivery or arrival."
+    },
+    {
+      "id": "shoot_at_target",
+      "group": "conflict",
+      "photo": "combat",
+      "es": "Solicitar fuego contra un objetivo hostil visible y verificado.",
+      "detail_es": "El NPC solicita fuego nativo contra el objetivo hostil actual identificado por el juego. No crea enemigos arbitrarios ni garantiza que se produzca un disparo o daño.",
+      "aliases": [],
+      "semantic": false,
+      "summary_en": "Request native fire at the exact visible current hostile target.",
+      "en": "Request native fire at the exact visible, currently selected hostile target. Copy the supplied verified target_id (0 is the player). No substitution, damage guarantee or new hostility. Use only if you decide to fire now."
     }
   ],
   "photos": {

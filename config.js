@@ -9,8 +9,17 @@ window.TALKER_PUBLIC = Object.freeze({
   "changelogUrl": "https://github.com/edilberto177/TALKER-Makeshift/releases",
   "contributingUrl": "",
   "licenseUrl": "https://github.com/edilberto177/TALKER-Makeshift/blob/main/LICENSE",
-  "latestPublicVersion": "v1.0.0-beta.2",
+  "latestPublicVersion": "v1.0.0-beta.3",
   "releaseCatalog": [
+    {
+      "version": "v1.0.0-beta.3",
+      "title": "Pre-release",
+      "date": "2026-12-06",
+      "downloadUrl": "https://github.com/edilberto177/TALKER-Makeshift/releases/download/v1.0.0-beta.3/TALKER_Makeshift_v1.0.0-beta.3.zip",
+      "notesUrl": "https://github.com/edilberto177/TALKER-Makeshift/releases/tag/v1.0.0-beta.3",
+      "prerelease": true,
+      "assetName": "TALKER_Makeshift_v1.0.0-beta.3.zip"
+    },
     {
       "version": "v1.0.0-beta.2",
       "title": "Pre-release",
